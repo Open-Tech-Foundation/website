@@ -46,7 +46,7 @@ export default function PoliciesPage() {
       </section>
 
       <section class="px-6 py-16">
-        <div class="max-w-3xl mx-auto space-y-4">
+        <div class="max-w-3xl mx-auto grid gap-4">
           {POLICIES.map((p) => (
             <Link
               key={p.href}
