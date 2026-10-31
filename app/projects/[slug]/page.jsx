@@ -1,4 +1,4 @@
-import { Link, router } from "@opentf/afw";
+import { Link, router, RawHtml } from "@opentf/afw";
 import Icon from "../../components/Icon.jsx";
 import LangIcon from "../../components/LangIcon.jsx";
 import NpmMark from "../../components/NpmMark.jsx";
@@ -9,6 +9,13 @@ import {
   projects,
   STATUS,
 } from "../../data/projects.js";
+import { fetchDocSource, renderMarkdown, stripReadmeHeader } from "../../lib/docs.js";
+
+// README bodies fetched from the upstream repos, keyed by repo URL. Navigating
+// between project pages re-fetches nothing on the second visit, and the content
+// stays identical for the lifetime of the tab — the repos are the source of
+// truth, not a live mirror.
+const README_CACHE = new Map();
 
 // One page per project at /projects/<id>. `getStaticPaths` enumerates them so
 // `esdev build` (site-ssg target) pre-renders each with its own <head>; without it a dynamic route
@@ -60,6 +67,7 @@ export default function ProjectPage() {
     { href: "#overview", label: "Overview" },
     { href: "#description", label: "Description" },
     { href: "#project-details", label: "Details" },
+    { href: "#readme", label: "Readme" },
     { href: "#screenshots", label: "Screenshots" },
     ...(hasDependencies()
       ? [{ href: "#project-dependencies", label: "Dependencies" }]
@@ -105,6 +113,55 @@ export default function ProjectPage() {
         ]
       : []),
   ];
+
+  // The README is the repository's own full description — fetched from the same
+  // upstream URL the Source button opens, masthead stripped so it doesn't repeat
+  // the page's h1/tagline. Cached per repo for the tab's lifetime; AbortController
+  // cancels in-flight fetches when navigating between project pages.
+  let readmeHtml = $state("");
+  let readmeLoading = $state(true);
+  let readmeError = $state("");
+
+  $effect(() => {
+    const p = project();
+    if (!p) {
+      readmeLoading = false;
+      readmeHtml = "";
+      return;
+    }
+
+    const cached = README_CACHE.get(p.href);
+    if (cached !== undefined) {
+      readmeHtml = cached;
+      readmeLoading = false;
+      readmeError = "";
+      return;
+    }
+
+    const controller = new AbortController();
+    readmeLoading = true;
+    readmeError = "";
+    readmeHtml = "";
+
+    (async () => {
+      try {
+        const { text, url } = await fetchDocSource(p.href, {
+          signal: controller.signal,
+        });
+        const html = renderMarkdown(stripReadmeHeader(text), { baseUrl: url });
+        README_CACHE.set(p.href, html);
+        readmeHtml = html;
+      } catch (e) {
+        if (e.name !== "AbortError") {
+          readmeError = e?.message || "Failed to load";
+        }
+      } finally {
+        if (!controller.signal.aborted) readmeLoading = false;
+      }
+    })();
+
+    return () => controller.abort();
+  });
 
   return (
     <div class="w-full">
@@ -231,6 +288,67 @@ export default function ProjectPage() {
                     </dd>
                   </div>
                 </dl>
+
+                <section
+                  id="readme"
+                  class="scroll-mt-28 space-y-5"
+                  aria-labelledby="readme-heading"
+                >
+                  <div class="space-y-1.5">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-text)]">
+                      From the repository
+                    </p>
+                    <h2
+                      id="readme-heading"
+                      class="text-2xl font-bold tracking-tight text-[var(--afw-text)]"
+                    >
+                      README
+                    </h2>
+                  </div>
+
+                  {() =>
+                    readmeLoading ? (
+                      <div
+                        class="animate-pulse space-y-4 py-6"
+                        role="status"
+                        aria-live="polite"
+                      >
+                        <div class="h-4 rounded bg-[var(--afw-border)] w-3/4"></div>
+                        <div class="h-4 rounded bg-[var(--afw-border)] w-full"></div>
+                        <div class="h-4 rounded bg-[var(--afw-border)] w-5/6"></div>
+                        <div class="h-4 rounded bg-[var(--afw-border)] w-2/3"></div>
+                      </div>
+                    ) : readmeError ? (
+                      <div
+                        role="alert"
+                        class="p-10 rounded-2xl border border-dashed border-red-300 dark:border-red-500/30 text-center space-y-3"
+                      >
+                        <p class="font-bold text-red-600 dark:text-red-400">
+                          Failed to load the README
+                        </p>
+                        <p class="text-sm text-[var(--afw-text-muted)]">
+                          {readmeError}
+                        </p>
+                        <p class="text-sm text-[var(--afw-text-muted)]">
+                          You can{" "}
+                          <a
+                            href={project().href}
+                            target="_blank"
+                            rel="noreferrer noopener"
+                            class="text-[var(--accent-text)] hover:underline"
+                          >
+                            read it on GitHub
+                          </a>{" "}
+                          instead.
+                        </p>
+                      </div>
+                    ) : (
+                      <article class="afwd-prose">
+                        <RawHtml html={readmeHtml} />
+                      </article>
+                    )
+                  }
+                </section>
 
                 <section id="screenshots" class="scroll-mt-28 space-y-5" aria-labelledby="screenshots-heading">
                   <div class="space-y-1.5">

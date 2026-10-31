@@ -116,7 +116,7 @@ export const projects = [
     license: "Apache-2.0",
     featured: true,
     banner: "/img/banners/es-runtime.svg",
-    tagline: "A V8-based ECMAScript runtime — WinterTC-compliant and I/O-injectable.",
+    tagline: "A secure, standards-based JavaScript runtime for the server — V8-based, WinterTC-compliant, deny-by-default.",
     detail:
       "A server-side JavaScript runtime whose I/O layer is supplied by the embedder rather than baked in, so the same code can run against different host capabilities.",
     href: `${GH}/ES-Runtime`,
@@ -132,7 +132,7 @@ export const projects = [
     license: "Apache-2.0",
     featured: false,
     banner: "/img/banners/workeros-v2.svg",
-    tagline: "A real kernel that runs JS and WASM as a native executable format.",
+    tagline: "A real kernel that boots in a Web Worker — where JS and WASM are the native executable format.",
     detail:
       "Processes, scheduling, and isolation in the browser — treating JavaScript and WebAssembly modules the way an operating system treats binaries.",
     href: `${GH}/WorkerOS`,
@@ -148,7 +148,7 @@ export const projects = [
     license: "AGPL-3.0",
     featured: false,
     banner: "/img/banners/office-docs-viewer.svg",
-    tagline: "A high-fidelity viewer for documents, spreadsheets, and presentations.",
+    tagline: "A high-fidelity office document viewer — text documents, spreadsheets, and presentations.",
     detail:
       "Renders office formats faithfully without a proprietary runtime, so archived documents stay readable independently of the software that produced them.",
     href: `${GH}/office-docs-viewer`,
@@ -200,7 +200,7 @@ export const projects = [
     license: "MIT",
     featured: false,
     banner: "/img/banners/obj-diff.svg",
-    tagline: "Fast, accurate JavaScript object diffing and patching.",
+    tagline: "Fast, accurate, and modern JavaScript object diffing and patching.",
     detail:
       "Computes a minimal diff between two object graphs and applies it back as a patch — handling circular references, Maps, Sets, and typed arrays correctly.",
     href: `${GH}/obj-diff`,
@@ -218,7 +218,7 @@ export const projects = [
     license: "MIT",
     featured: false,
     banner: "/img/banners/syntax-highlighter.svg",
-    tagline: "Renderer-agnostic syntax highlighting with one semantic tokenizer.",
+    tagline: "Fast, renderer-agnostic syntax highlighting with semantic tokenization — CSS Custom Highlights, SSR, JSON, and ANSI.",
     detail:
       "One semantic tokenizer powers CSS Custom Highlights in the browser, escaped HTML for SSR, JSON token streams, and ANSI terminal output. It keeps rendering separate from tokenization, with extensible languages, shared themes, and precise UTF-16 ranges.",
     href: `${GH}/Syntax-Highlighter`,
@@ -253,7 +253,7 @@ export const projects = [
     license: "MIT",
     featured: true,
     banner: "/img/banners/release.svg",
-    tagline: "A manual-bump, changelog-aware release CLI for single projects and monorepos.",
+    tagline: "A manual-bump, changelog-aware release CLI — single projects and monorepos, including polyglot setups.",
     detail:
       "Versioning stays an explicit decision, not a side effect of commit-message parsing. Generates changelogs and coordinates releases across a workspace.",
     href: `${GH}/release`,
@@ -285,7 +285,7 @@ export const projects = [
     license: "Apache-2.0",
     featured: false,
     banner: "/img/banners/edb-v2.svg",
-    tagline: "An embedded, single-file relational database with a structured query interface.",
+    tagline: "An embedded, single-file relational database written in Rust, with a structured (non-SQL) binary query interface.",
     detail:
       "Relational storage in one file, queried through a structured (non-SQL) interface rather than string parsing — removing a whole class of injection and parsing overhead.",
     href: `${GH}/edb`,
@@ -302,7 +302,7 @@ export const projects = [
     license: "Apache-2.0",
     featured: false,
     banner: "/img/banners/pixels.svg",
-    tagline: "A streaming, demand-driven image processing engine.",
+    tagline: "Streaming image processing for Rust: lazy, tiled, and demand-driven.",
     detail:
       "Processes images as a pull-based stream, so only the pixels actually needed are decoded and transformed — bounded memory regardless of source size.",
     href: `${GH}/Pixels`,
@@ -318,7 +318,7 @@ export const projects = [
     license: "Apache-2.0",
     featured: false,
     banner: "/img/banners/2d-engine.svg",
-    tagline: "A 2D vector graphics engine with immutable scenes.",
+    tagline: "A 2D vector graphics engine with immutable scenes, rendering to raster or vector targets.",
     detail:
       "Scenes are immutable values that render to raster or vector targets — build once, draw many times, and never mutate a scene graph that is already on screen.",
     href: `${GH}/2D-Engine`,
@@ -335,7 +335,7 @@ export const projects = [
     license: "MIT",
     featured: true,
     banner: "/img/banners/aci.svg",
-    tagline: "A deterministic brain that reasons over explicit knowledge.",
+    tagline: "A deterministic brain that perceives signals, reasons over explicit knowledge, and replies.",
     detail:
       "ACI perceives signals, reasons over a defined knowledge model, and replies with a deterministic result. It is an experimental research preview whose engine, data shapes, and public API are still changing.",
     href: `${GH}/ACI`,
@@ -351,7 +351,7 @@ export const projects = [
     license: "MIT",
     featured: true,
     banner: "/img/banners/micro-ui.svg",
-    tagline: "A small functional UI library for AI-generated micro-apps.",
+    tagline: "A small functional JavaScript UI library for AI-generated micro-apps.",
     detail:
       "A dependency-free JavaScript runtime for lightweight interactive micro-apps, with simple state management, batched updates, stable lists, and a minimal API that AI agents can generate without a toolchain.",
     href: `${GH}/Micro-UI`,

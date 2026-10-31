@@ -58,6 +58,30 @@ export function parseDoc(src) {
   return { meta, body };
 }
 
+// Strip a project README's masthead so the rendered body starts at real content
+// instead of repeating the page's own heading. Before the first `##` section it
+// drops centred header blocks that carry a title, badge, or H1, right-aligned
+// foundation-credit blocks, leading H1 elements/ATX titles, and stray rules.
+// Content blocks that merely sit in a centred div (demos, embeds) are kept.
+export function stripReadmeHeader(md) {
+  let s = String(md).replace(/^\uFEFF/, "");
+  const firstSection = s.search(/^##\s/m);
+  let head = firstSection >= 0 ? s.slice(0, firstSection) : s;
+  const rest = firstSection >= 0 ? s.slice(firstSection) : "";
+  head = head.replace(
+    /<div\b[^>]*align=["'](?:center|right)["'][^>]*>[\s\S]*?<\/div>\s*/gi,
+    (block) =>
+      /align=["']right["']/i.test(block) || /<h1\b|^#\s|img\.shields\.io/m.test(block)
+        ? ""
+        : block,
+  );
+  s = head + rest;
+  s = s.replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\s*/i, "");
+  s = s.replace(/^\s*#\s+[^\n]*\n(?:=+\s*\n)?/, "");
+  s = s.replace(/^\s*(?:(?:-{3,}|\*{3,}|_{3,})\s*\n)+/, "");
+  return s.replace(/^\s+/, "");
+}
+
 // Strip dangerous markup from rendered HTML.
 const DISALLOWED =
   /<script[\s>][\s\S]*?<\/script>|on[a-z]+=("[^"]*"|'[^']*')/gi;
@@ -159,10 +183,26 @@ function markdownRenderer(baseUrl) {
   return renderer;
 }
 
+// Raw HTML `<img src="...">` tags bypass marked's image renderer, so their
+// relative paths never get rebased. Rebase them here — only relative paths,
+// and only when the source URL is known.
+function rebaseRawImgSrcs(html, baseUrl) {
+  return html.replace(
+    /(<img\b[^>]*?\ssrc=")([^"]+)(")/gi,
+    (match, pre, src, post) =>
+      src.startsWith("#") || EXTERNAL_SCHEME.test(src) || src.startsWith("//")
+        ? match
+        : `${pre}${escapeAttr(resolveRelative(src, baseUrl))}${post}`,
+  );
+}
+
 // Render markdown → sanitized HTML. Relative links are rebased to absolute
 // GitHub URLs when `baseUrl` (the raw source URL) is provided.
 export function renderMarkdown(src, { baseUrl } = {}) {
-  return sanitize(
-    marked.parse(src, { gfm: true, renderer: baseUrl ? markdownRenderer(baseUrl) : undefined }),
-  );
+  let html = marked.parse(src, {
+    gfm: true,
+    renderer: baseUrl ? markdownRenderer(baseUrl) : undefined,
+  });
+  if (baseUrl) html = rebaseRawImgSrcs(html, baseUrl);
+  return sanitize(html);
 }
