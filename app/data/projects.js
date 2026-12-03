@@ -59,7 +59,13 @@ export const categories = [
     id: "data",
     division: "software",
     name: "Data",
-    blurb: "Storage and query engines.",
+    blurb: "Storage, query, and compression engines.",
+  },
+  {
+    id: "documents",
+    division: "software",
+    name: "Documents",
+    blurb: "Reading, editing, and typesetting documents — PDFs and the fonts inside them.",
   },
   {
     id: "developer-tools",
@@ -290,6 +296,21 @@ export const projects = [
       "Relational storage in one file, queried through a structured (non-SQL) interface rather than string parsing — removing a whole class of injection and parsing overhead.",
     href: `${GH}/edb`,
   },
+  {
+    id: "compress",
+    name: "Compress",
+    division: "software",
+    category: "data",
+    status: "alpha",
+    lang: "Rust",
+    license: "Apache-2.0",
+    featured: false,
+    tagline: "Compression for Rust: deflate, gzip, LZW, Brotli, Zstandard, Snappy, LZ4 and more, built for untrusted input.",
+    detail:
+      "One crate and one API for every common lossless format. Every decoder takes an output limit, so a decompression bomb is an error rather than an out-of-memory, and malformed input is an error, never a panic. No unsafe code, no_std, no I/O, and each format is cross-checked against its C reference.",
+    href: `${GH}/Compress`,
+    crates: "otf-compress",
+  },
 
   // ── Media ───────────────────────────────────────────────────────────────────
   {
@@ -322,6 +343,40 @@ export const projects = [
     detail:
       "Scenes are immutable values that render to raster or vector targets — build once, draw many times, and never mutate a scene graph that is already on screen.",
     href: `${GH}/2D-Engine`,
+  },
+
+  // ── Documents ───────────────────────────────────────────────────────────────
+  {
+    id: "pdf",
+    name: "PDF",
+    division: "software",
+    category: "documents",
+    status: "alpha",
+    lang: "Rust",
+    license: "Apache-2.0",
+    featured: false,
+    tagline: "Read, edit, encrypt, sanitize and extract text from PDFs: pure Rust, built for untrusted input.",
+    detail:
+      "Opens PDFs lazily, repairs damaged files and reports every repair, and keeps edits in a copy-on-write overlay so a save can rewrite the file cleanly or append only the changes. Merge, split, encrypt with AES-256, strip active content, and extract positioned text across Latin, CJK, and Indic scripts. Checked against 3,842 real-world files, qpdf, and poppler.",
+    href: `${GH}/PDF`,
+    crates: "otf-pdf",
+    internalDependencies: ["pixels"],
+  },
+  {
+    id: "fonts",
+    name: "Fonts",
+    division: "software",
+    category: "documents",
+    status: "alpha",
+    lang: "Rust",
+    license: "Apache-2.0",
+    featured: false,
+    tagline: "Load, shape, lay out and subset fonts: pure Rust, built for untrusted input.",
+    detail:
+      "Takes font bytes and returns plain values: names, metrics, glyph outlines, shaped runs, laid-out paragraphs, subsets, and decoded WOFF/WOFF2. Shaping matches HarfBuzz, paragraphs wrap with bidi reordering, and subsets carry what a PDF needs to embed them. Built to be the one font stack for the Foundation's PDF, 2D Engine, Pixels, and ES Runtime.",
+    href: `${GH}/Fonts`,
+    crates: "otf-fonts",
+    internalDependencies: ["compress"],
   },
 
   // ── New Projects ───────────────────────────────────────────────────────────
