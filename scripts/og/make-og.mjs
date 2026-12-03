@@ -116,11 +116,11 @@ const page = (card) => `<!DOCTYPE html>
   .motto.iconed span { display: inline-flex; align-items: center; gap: 10px; }
   .motto.iconed svg { width: 30px; height: 30px; display: block; }
   .byline {
-    position: absolute; left: 0; right: 0; bottom: 30px;
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    font-size: 22px; font-weight: 700; color: #374151;
+    position: absolute; left: 40px; top: 34px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 24px; font-weight: 700; color: #374151;
   }
-  .byline svg { width: 34px; height: 34px; display: block; }
+  .byline svg { width: 40px; height: 40px; display: block; }
 </style></head><body>
   <div class="art">${card.art()}</div>
   <div class="content">
