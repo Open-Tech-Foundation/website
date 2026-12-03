@@ -37,9 +37,8 @@ const FOOTER_NAV = [
 // Site-wide SEO defaults — least-specific in the metadata merge, so every route
 // inherits these and overrides only what it needs. `titleTemplate` brands child pages
 // ("Projects — Open Tech Foundation"); the home page opts out with an absolute title.
-// Canonical and og:url come from each page's path. No og:image: link previews need
-// an absolute ~1200x630 PNG, and the SVG logo is not one — add public/og.png and
-// reference it here before relying on it.
+// Canonical and og:url come from each page's path. The share image (public/og.png,
+// 1200x630) is built by scripts/og/make-og.mjs; edit and rerun that to change it.
 export const metadata = {
   titleTemplate: "%s — Open Tech Foundation",
   description:
@@ -47,9 +46,10 @@ export const metadata = {
   openGraph: {
     siteName: "Open Tech Foundation",
     type: "website",
+    image: "/og.png",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
   },
   meta: [{ property: "og:locale", content: "en_US" }],
   links: [
