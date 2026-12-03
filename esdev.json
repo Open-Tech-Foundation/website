@@ -2,16 +2,11 @@
   "plugins": [
     {
       "module": "@opentf/esdev-plugin-afw",
-      "options": { "mode": "ssg", "appDir": "app" }
-    },
-    {
-      "module": "@opentf/afw-docs/build",
-      "export": "blogPostsPlugin",
       "options": { "appDir": "app" }
     },
     {
       "module": "@opentf/afw-docs/build",
-      "export": "lastUpdatedPlugin",
+      "export": "afwDocsPlugin",
       "options": { "appDir": "app" }
     },
     {
@@ -20,11 +15,14 @@
       "options": { "root": ".", "target": "web", "prerenderTarget": "site-ssg" }
     }
   ],
+  "dev": {
+    "servers": { "web": { "port": 5173 } }
+  },
   "build": {
     "targets": {
       "web": {
         "entry": "index.html",
-        "outdir": "dist",
+        "outDir": "dist",
         "assets": ["public"]
       },
       "site-ssg": {
