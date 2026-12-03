@@ -307,3 +307,12 @@ main {
 [data-theme="dark"] .npm-mark path {
   fill: #e14b4a;
 }
+
+/* Blog covers are the 1200x630 share cards from scripts/og, with text up to their
+ * edges (the byline sits at the bottom). The theme crops covers to 16/7 (post banner),
+ * 16/8 (cards) and 16/10 (row thumbnails); show the whole card instead. */
+.afwd-post-cover,
+.afwd-post-card-cover,
+.afwd-post-rows .afwd-post-card-cover {
+  aspect-ratio: 1200 / 630;
+}
