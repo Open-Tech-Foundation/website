@@ -6,4 +6,4 @@ dist
 .wrangler
 .dev
 .ssg
-scripts/og/og.html
+scripts/og/*.html
