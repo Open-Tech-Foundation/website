@@ -1,4 +1,5 @@
 import DivisionTabs from "../components/DivisionTabs.jsx";
+import Icon from "../components/Icon.jsx";
 import {
   divisions,
   projects,
@@ -36,8 +37,9 @@ export default function ProjectsPage() {
             {STATUS_ORDER.map((key) => (
               <li key={key} class="space-y-2">
                 <span
-                  class={`inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${STATUS[key].cls}`}
+                  class={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${STATUS[key].cls}`}
                 >
+                  {STATUS[key].icon ? <Icon name={STATUS[key].icon} size={12} /> : null}
                   {STATUS[key].label}
                 </span>
                 <span class="block leading-snug">{STATUS[key].hint}</span>

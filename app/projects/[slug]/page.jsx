@@ -210,9 +210,12 @@ export default function ProjectPage() {
                     {project().name}
                   </h1>
                   <span
-                    class={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${STATUS[project().status].cls}`}
+                    class={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${STATUS[project().status].cls}`}
                     title={STATUS[project().status].hint}
                   >
+                    {STATUS[project().status].icon ? (
+                      <Icon name={STATUS[project().status].icon} size={12} />
+                    ) : null}
                     {STATUS[project().status].label}
                   </span>
                 </div>
@@ -258,7 +261,10 @@ export default function ProjectPage() {
                     <dt class="text-[10px] font-bold uppercase tracking-wider text-[var(--afw-text-muted)]">
                       Status
                     </dt>
-                    <dd class="mt-1 font-semibold text-[var(--afw-text)]">
+                    <dd class="mt-1 font-semibold text-[var(--afw-text)] inline-flex items-center gap-1.5">
+                      {STATUS[project().status].icon ? (
+                        <Icon name={STATUS[project().status].icon} size={16} />
+                      ) : null}
                       {STATUS[project().status].label}
                     </dd>
                   </div>

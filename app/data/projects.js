@@ -442,11 +442,13 @@ export const STATUS = {
     label: "Under Development",
     hint: "Actively being built, nothing released yet",
     cls: "bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25",
+    icon: "wrench",
   },
   experimental: {
     label: "Experimental",
     hint: "Exploratory work; direction and interfaces can change at any time",
     cls: "bg-red-500/10 text-red-700 dark:text-red-300 border-red-500/25",
+    icon: "flask",
   },
   alpha: {
     label: "Alpha",

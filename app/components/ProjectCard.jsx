@@ -40,8 +40,9 @@ export default function ProjectCard(props) {
             </Link>
           </h3>
           <span
-            class={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${status.cls}`}
+            class={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${status.cls}`}
           >
+            {status.icon ? <Icon name={status.icon} size={12} /> : null}
             {status.label}
           </span>
         </div>
