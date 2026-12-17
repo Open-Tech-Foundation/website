@@ -58,7 +58,7 @@ public/img/banners/   one SVG per project, drawn to show what that project does
 ### `app/data/projects.js`
 
 Everything the site says about projects lives in this one file, and every page renders
-from it: the software / hardware **divisions**, the **categories**, the five-state
+from it: the software / hardware **divisions**, the **categories**, the six-state
 **status scale** (with the text the index legend shows), the **projects**, the
 **proposals**, and the **specifications**. Counts, tabs, category sections, and the
 per-project pages are all derived — there is nothing to keep in sync by hand.
@@ -69,18 +69,19 @@ Append an entry to `projects`:
 
 - **`division`** — `"software"` or `"hardware"`. Decides which tab it appears under.
   Software is the default active tab.
-- **`category`** — `web`, `web-development`, `developer-tools`, `data`, or `media`. The
-  index groups projects under these headings; the home page shows a flat grid of the
-  featured ones with a category tag on each card.
+- **`category`** — `web`, `web-development`, `developer-tools`, `data`, `media`,
+  `documents`, or `artificial-intelligence`. The index groups projects under these
+  headings; the home page shows a flat grid of the featured ones with a category
+  tag on each card.
 - **`featured`** — set `true` and it appears on the home page. This is the only edit
   needed to promote or demote a project.
-- **`status`** — earliest first: `"draft"`, `"under-development"`, `"alpha"`, `"beta"`,
-  `"stable"`. The index legend renders from `STATUS`, so the badge and its explanation
-  cannot drift apart.
+- **`status`** — earliest first: `"draft"`, `"under-development"`, `"experimental"`,
+  `"alpha"`, `"beta"`, `"stable"`. The index legend renders from `STATUS`, so the
+  badge and its explanation cannot drift apart.
 - **`href`** — the GitHub repository. **`site`** — the project's own site, if it has one
   (e.g. `https://tsr.opentechf.org`); it becomes a Website link on the project page.
 - **`license`** — the SPDX id **as published on the repository**; check it there rather
-  than assuming. The projects are not on a single licence (currently 7 MIT, 4 Apache-2.0,
+  than assuming. The projects are not on a single licence (currently 8 MIT, 10 Apache-2.0,
   2 AGPL-3.0), and it is shown on every card and project page.
 - **`banner`** — `"/img/banners/<id>.svg"`. Every project has one, drawn to show what it
   actually does. A project added without one falls back to a generated panel in the same
