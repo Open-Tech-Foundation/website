@@ -299,6 +299,28 @@ main {
   scroll-margin-top: 6rem;
 }
 
+/* Rendered READMEs are other people's Markdown: wide tables arrive wrapped in
+ * .table-scroll by renderMarkdown (app/lib/docs.js) and scroll inside the article
+ * instead of pushing the page sideways on a narrow viewport. Long inline-code
+ * tokens (URLs, import paths) break anywhere for the same reason; <pre> blocks
+ * keep their own horizontal scroll from the theme, as `pre` whitespace does not
+ * soft-wrap. Images from a README never exceed the article either. */
+.afwd-prose .table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 0 0 1.4rem;
+}
+.afwd-prose .table-scroll table {
+  margin: 0;
+}
+.afwd-prose code {
+  overflow-wrap: anywhere;
+}
+.afwd-prose img {
+  max-width: 100%;
+  height: auto;
+}
+
 /* npm's mark, in its own red. Decorative next to the package name, which carries the
  * meaning — so it only needs to stay recognisable on both backgrounds. */
 .npm-mark path {

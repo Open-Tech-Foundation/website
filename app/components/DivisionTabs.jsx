@@ -328,7 +328,7 @@ export default function DivisionTabs(props) {
       <div class={props.grouped ? "min-w-0 space-y-8" : "contents"}>
       {/* Heading + division tabs on same line */}
       {props.grouped ? (
-        <div class="flex items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="space-y-1.5">
             <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-text)]">
               What we build
@@ -339,7 +339,7 @@ export default function DivisionTabs(props) {
           </div>
 
           <div
-            class="flex gap-2 shrink-0"
+            class="flex flex-wrap gap-2"
             role="tablist"
             aria-label="Project divisions"
           >

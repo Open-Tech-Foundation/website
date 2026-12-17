@@ -203,6 +203,12 @@ export function renderMarkdown(src, { baseUrl } = {}) {
     gfm: true,
     renderer: baseUrl ? markdownRenderer(baseUrl) : undefined,
   });
+  // Wrap tables so a wide one scrolls inside its own box (see .table-scroll
+  // in global.css) instead of forcing the whole page sideways on a phone.
+  // Tables from marked never nest, so a flat open/close wrap is exact.
+  html = html
+    .replace(/<table(\s[^>]*)?>/gi, '<div class="table-scroll"><table$1>')
+    .replace(/<\/table>/gi, "</table></div>");
   if (baseUrl) html = rebaseRawImgSrcs(html, baseUrl);
   return sanitize(html);
 }
