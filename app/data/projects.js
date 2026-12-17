@@ -322,6 +322,7 @@ export const projects = [
     lang: "Rust",
     license: "Apache-2.0",
     featured: false,
+    banner: "/img/banners/compress.svg",
     tagline: "Compression for Rust: deflate, gzip, LZW, Brotli, Zstandard, Snappy, LZ4 and more, built for untrusted input.",
     detail:
       "One crate and one API for every common lossless format. Every decoder takes an output limit, so a decompression bomb is an error rather than an out-of-memory, and malformed input is an error, never a panic. No unsafe code, no_std, no I/O, and each format is cross-checked against its C reference.",
@@ -372,6 +373,7 @@ export const projects = [
     lang: "Rust",
     license: "Apache-2.0",
     featured: false,
+    banner: "/img/banners/pdf.svg",
     tagline: "Read, edit, encrypt, sanitize and extract text from PDFs: pure Rust, built for untrusted input.",
     detail:
       "Opens PDFs lazily, repairs damaged files and reports every repair, and keeps edits in a copy-on-write overlay so a save can rewrite the file cleanly or append only the changes. Merge, split, encrypt with AES-256, strip active content, and extract positioned text across Latin, CJK, and Indic scripts. Checked against 3,842 real-world files, qpdf, and poppler.",
@@ -388,6 +390,7 @@ export const projects = [
     lang: "Rust",
     license: "Apache-2.0",
     featured: false,
+    banner: "/img/banners/fonts.svg",
     tagline: "Load, shape, lay out and subset fonts: pure Rust, built for untrusted input.",
     detail:
       "Takes font bytes and returns plain values: names, metrics, glyph outlines, shaped runs, laid-out paragraphs, subsets, and decoded WOFF/WOFF2. Shaping matches HarfBuzz, paragraphs wrap with bidi reordering, and subsets carry what a PDF needs to embed them. Built to be the one font stack for the Foundation's PDF, 2D Engine, Pixels, and ES Runtime.",

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="Fonts">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#131c2f"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff851b"/><stop offset="1" stop-color="#ffb26b"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7c8db0" stroke-opacity=".13" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx=".5" cy=".1" r=".8">
+      <stop offset="0" stop-color="#ff851b" stop-opacity=".22"/><stop offset="1" stop-color="#ff851b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#bg)"/>
+  <rect width="800" height="300" fill="url(#grid)"/>
+  <rect width="800" height="300" fill="url(#glow)"/>
+
+  <!-- In: font bytes — glyphs waiting inside a .ttf or .woff2 file -->
+  <rect x="52" y="80" width="190" height="140" rx="12" fill="#131c2f" stroke="#7c8db0" stroke-opacity=".5" stroke-width="2"/>
+  <text x="74" y="168" fill="#ffb26b" font-family="Georgia,'Times New Roman',serif" font-size="76">Aa</text>
+  <g fill="#7c8db0" fill-opacity=".85" font-family="Georgia,'Noto Serif CJK SC','Noto Sans CJK SC',serif" font-size="22">
+    <text x="182" y="116">中</text><text x="182" y="144">文</text><text x="182" y="172">字</text><text x="182" y="200">体</text>
+  </g>
+  <text x="74" y="198" fill="#7c8db0" fill-opacity=".8" font-family="ui-monospace,Menlo,monospace" font-size="10">.ttf · .woff2</text>
+  <text x="147" y="246" text-anchor="middle" fill="#7c8db0" fill-opacity=".8" font-family="ui-monospace,Menlo,monospace" font-size="13">font bytes</text>
+
+  <g stroke="url(#acc)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 150 H282 M272 139 l12 11 -12 11"/>
+  </g>
+
+  <!-- The work: glyphs are shaped into runs on a baseline and laid out as paragraphs -->
+  <rect x="290" y="80" width="220" height="140" rx="12" fill="#1a1206" stroke="#ff851b" stroke-width="2"/>
+  <text x="312" y="108" fill="#ffb26b" font-family="ui-monospace,Menlo,monospace" font-size="17">otf-fonts</text>
+  <g fill="none" stroke="#ff851b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M356 126 H380 M362 121 l-6 5 6 5 M374 121 l6 5 -6 5"/>
+    <path d="M404 126 H428 M410 121 l-6 5 6 5 M422 121 l6 5 -6 5"/>
+  </g>
+  <g fill="#ffb26b" font-family="Georgia,'Times New Roman',serif" font-size="30" text-anchor="middle">
+    <text x="344" y="164">A</text><text x="392" y="164">v</text><text x="440" y="164">A</text>
+  </g>
+  <path d="M312 168 H488" stroke="#7c8db0" stroke-opacity=".4" stroke-width="1.5"/>
+  <text x="312" y="192" fill="#ffb26b" fill-opacity=".9" font-family="ui-monospace,Menlo,monospace" font-size="11">shape + lay out</text>
+  <text x="312" y="210" fill="#7c8db0" fill-opacity=".75" font-family="ui-monospace,Menlo,monospace" font-size="11">bidi · wrapping</text>
+
+  <g stroke="url(#acc)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M518 150 H550 M540 139 l12 11 -12 11"/>
+  </g>
+
+  <!-- Out: a laid-out paragraph, carrying only the subset of the font it uses -->
+  <rect x="566" y="80" width="182" height="140" rx="12" fill="#131c2f" stroke="#7c8db0" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="586" y="102" width="64" height="11" rx="4" fill="#ff851b" fill-opacity=".85"/>
+  <g fill="#7c8db0" fill-opacity=".35">
+    <rect x="586" y="122" width="142" height="9" rx="4"/><rect x="586" y="136" width="118" height="9" rx="4"/>
+    <rect x="586" y="150" width="134" height="9" rx="4"/><rect x="586" y="164" width="86" height="9" rx="4"/>
+  </g>
+  <rect x="586" y="186" width="86" height="24" rx="12" fill="#ff851b" fill-opacity=".12" stroke="#ff851b" stroke-opacity=".5"/>
+  <text x="629" y="202" text-anchor="middle" fill="#ffb26b" font-family="ui-monospace,Menlo,monospace" font-size="10">subset</text>
+  <text x="657" y="246" text-anchor="middle" fill="#7c8db0" fill-opacity=".8" font-family="ui-monospace,Menlo,monospace" font-size="13">paragraph + subset</text>
+</svg>
