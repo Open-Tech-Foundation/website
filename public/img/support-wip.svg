@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="A support page under construction, with a hard hat, a traffic cone and a toolbox">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#131c2f"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff851b"/><stop offset="1" stop-color="#ffb26b"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7c8db0" stroke-opacity=".13" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".75">
+      <stop offset="0" stop-color="#ff851b" stop-opacity=".2"/><stop offset="1" stop-color="#ff851b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+
+  <!-- Ground shadow and line the scene sits on -->
+  <ellipse cx="400" cy="368" rx="250" ry="11" fill="#000" fill-opacity=".25"/>
+  <path d="M80 366 H720" stroke="#7c8db0" stroke-opacity=".35" stroke-width="2"/>
+
+  <!-- The page being built: a browser window with its skeleton in, the rest dashed out -->
+  <rect x="210" y="86" width="380" height="250" rx="16" fill="#0f1729" stroke="#7c8db0" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M210 122 H590" stroke="#7c8db0" stroke-opacity=".3" stroke-width="1.5"/>
+  <g fill="#7c8db0" fill-opacity=".5">
+    <circle cx="234" cy="104" r="5"/><circle cx="258" cy="104" r="5"/><circle cx="282" cy="104" r="5"/>
+  </g>
+  <text x="306" y="109" fill="#ffb26b" font-family="ui-monospace,Menlo,monospace" font-size="13">support</text>
+  <rect x="238" y="146" width="150" height="16" rx="6" fill="#ff851b" fill-opacity=".85"/>
+  <g fill="#7c8db0" fill-opacity=".28">
+    <rect x="238" y="178" width="280" height="10" rx="4"/><rect x="238" y="196" width="240" height="10" rx="4"/>
+    <rect x="238" y="214" width="260" height="10" rx="4"/>
+  </g>
+  <rect x="238" y="246" width="324" height="64" rx="12" fill="none" stroke="#ff851b" stroke-opacity=".7" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="400" y="284" text-anchor="middle" fill="#ffb26b" font-family="ui-monospace,Menlo,monospace" font-size="13">in progress</text>
+
+  <!-- A hard hat resting on the window's top-right corner -->
+  <rect x="553" y="62" width="14" height="16" rx="6" fill="#ffb26b" fill-opacity=".9"/>
+  <path d="M530 94 a30 24 0 0 1 60 0 Z" fill="#ff851b"/>
+  <rect x="520" y="90" width="80" height="9" rx="4.5" fill="#ff851b"/>
+
+  <!-- Toolbox waiting at bottom-right -->
+  <rect x="610" y="318" width="96" height="44" rx="8" fill="#131c2f" stroke="#ff851b" stroke-width="2"/>
+  <path d="M636 318 a22 14 0 0 1 44 0" fill="none" stroke="#ff851b" stroke-width="3"/>
+  <path d="M610 338 H706" stroke="#ff851b" stroke-opacity=".5" stroke-width="1.5"/>
+  <rect x="652" y="332" width="12" height="12" rx="3" fill="#ff851b"/>
+
+  <!-- The heart badge: support, once the page is finished -->
+  <circle cx="592" cy="322" r="30" fill="#2a1a0c" stroke="#ff851b" stroke-width="2"/>
+  <path d="M12 20.5S3.5 15.5 3.5 9.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.6c0 5.9-8.5 10.9-8.5 10.9Z" transform="translate(578 308) scale(1.15)" fill="#ff851b"/>
+
+  <!-- Traffic cone at bottom-left, marking the worksite -->
+  <rect x="118" y="356" width="82" height="10" rx="3" fill="#ff851b" fill-opacity=".8"/>
+  <path d="M132 356 L150 292 H168 L186 356 Z" fill="#ff851b"/>
+  <path d="M143 328 H175 L179 342 H139 Z" fill="#dbe4f0"/>
+
+  <!-- Sparkles: work in fine progress -->
+  <g stroke="#ffb26b" stroke-width="2" stroke-linecap="round">
+    <path d="M652 108 v12 M646 114 h12"/>
+    <path d="M700 160 v9 M695.5 164.5 h9"/>
+  </g>
+  <g fill="#7c8db0" fill-opacity=".6">
+    <circle cx="148" cy="128" r="3"/><circle cx="676" cy="208" r="3"/><circle cx="132" cy="196" r="2.5"/>
+  </g>
+</svg>
