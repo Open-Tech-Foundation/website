@@ -1,4 +1,5 @@
 import { Link } from "@opentf/afw";
+import { formatUpdated } from "../components/PolicyHero.jsx";
 
 export const metadata = {
   title: "Policies",
@@ -12,21 +13,25 @@ const POLICIES = [
     title: "AI Policy",
     body: "Requirements for AI-assisted development across OTF projects — permitted usage, human decision-making and approval, verification, and human-controlled releases.",
     href: "/policies/ai-policy",
+    updated: "2026-10-31",
   },
   {
     title: "Open Source Policy",
     body: "Requirements for software projects developed, maintained, or officially published by OTF — licensing, dependencies, security and privacy, releases, and project independence.",
     href: "/policies/open-source",
+    updated: "2026-10-29",
   },
   {
     title: "Privacy Policy",
     body: "Privacy requirements for all OTF websites, applications, software projects, and services — including the zero-data-collection principle.",
     href: "/policies/privacy",
+    updated: "2026-10-29",
   },
   {
     title: "Security Policy",
     body: "Security requirements for software projects, websites, applications, and services developed, maintained, or operated by OTF.",
     href: "/policies/security-policy",
+    updated: "2026-10-29",
   },
 ];
 
@@ -58,6 +63,10 @@ export default function PoliciesPage() {
               </h2>
               <p class="text-sm text-[var(--afw-text-muted)] leading-relaxed">
                 {p.body}
+              </p>
+              <p class="text-xs text-[var(--afw-text-muted)]">
+                Last updated{" "}
+                <time datetime={p.updated}>{formatUpdated(p.updated)}</time>
               </p>
             </Link>
           ))}

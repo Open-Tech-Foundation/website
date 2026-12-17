@@ -144,7 +144,7 @@ function Para({ p }) {
 export default function SecurityPolicyPage() {
   return (
     <div class="w-full flex-1 flex flex-col">
-      <PolicyHero title="Security Policy" />
+      <PolicyHero title="Security Policy" updated="2026-10-29" />
 
       <div class="px-6 py-16 md:py-20">
         <div class="max-w-3xl mx-auto">

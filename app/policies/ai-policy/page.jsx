@@ -224,7 +224,7 @@ function Subsection({ title, paras, items }) {
 export default function AiPolicyPage() {
   return (
     <div class="w-full flex-1 flex flex-col">
-      <PolicyHero title="AI Policy" />
+      <PolicyHero title="AI Policy" updated="2026-10-31" />
 
       <div class="px-6 py-16 md:py-20">
         <div class="max-w-3xl mx-auto">
