@@ -4,7 +4,7 @@ import Icon from "../components/Icon.jsx";
 export const metadata = {
   title: "Support",
   description:
-    "Support the Open Tech Foundation and get help with its projects. This page is being built — in the meantime, reach us through the contact page or GitHub Discussions.",
+    "Get help with Open Tech Foundation projects. This page is being built — in the meantime, email project support or open a GitHub Discussion.",
   canonical: "/support",
 };
 
@@ -31,9 +31,9 @@ export default function SupportPage() {
             </span>
           </div>
           <p class="text-lg text-[var(--afw-text-muted)] leading-relaxed max-w-2xl mx-auto">
-            We're building this page. It will bring together the ways to support
-            the Foundation's work and to get help with its projects — sponsorship,
-            contributions, and community support for the people using them.
+            We're building this page. It will bring together the best ways to get
+            help with the Foundation's projects — who to contact, where to ask
+            questions, and how to report a problem — all in one place.
           </p>
         </div>
       </section>
@@ -42,7 +42,7 @@ export default function SupportPage() {
         <div class="max-w-3xl mx-auto space-y-10">
           <img
             src="/img/support-wip.svg"
-            alt="Illustration of a support page under construction: a browser window with a hard hat on its corner, a traffic cone and a toolbox beside it, and a heart badge"
+            alt="Illustration of a help page under construction: a browser window with a hard hat on its corner, a traffic cone and a toolbox beside it, and a lifebuoy badge"
             width="800"
             height="450"
             loading="eager"
@@ -52,18 +52,18 @@ export default function SupportPage() {
 
           <div class="space-y-4 text-center">
             <p class="text-[var(--afw-text)]/85 leading-relaxed max-w-2xl mx-auto">
-              In the meantime, everything here is open — the fastest way to reach
-              the right project today is through the contact page or the
-              Foundation's GitHub Discussions.
+              In the meantime, project support is already open — email us or
+              start a GitHub Discussion and we'll point you to the right project.
+              For everything else, the contact page has every address in one place.
             </p>
             <div class="flex flex-wrap justify-center gap-3">
-              <Link
-                href="/contact"
+              <a
+                href="mailto:support@opentechf.org"
                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold bg-[var(--btn-bg)] text-[var(--btn-fg)] hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--afw-accent)]"
               >
                 <Icon name="mail" size={16} />
-                Contact us
-              </Link>
+                Email project support
+              </a>
               <a
                 href="https://github.com/orgs/Open-Tech-Foundation/discussions"
                 target="_blank"
@@ -74,16 +74,10 @@ export default function SupportPage() {
                 GitHub Discussions
                 <span class="sr-only">(opens in new tab)</span>
               </a>
-              <a
-                href="https://github.com/sponsors/Open-Tech-Foundation"
-                target="_blank"
-                rel="noreferrer noopener"
-                class={OUTLINE_LINK}
-              >
-                <Icon name="heart" size={16} />
-                Sponsor on GitHub
-                <span class="sr-only">(opens in new tab)</span>
-              </a>
+              <Link href="/projects" class={OUTLINE_LINK}>
+                <Icon name="code" size={16} />
+                Browse projects
+              </Link>
             </div>
           </div>
         </div>

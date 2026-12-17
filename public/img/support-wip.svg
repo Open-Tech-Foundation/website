@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="A support page under construction, with a hard hat, a traffic cone and a toolbox">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="A help page under construction, with a hard hat, a traffic cone and a toolbox">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#131c2f"/>
@@ -47,9 +47,12 @@
   <path d="M610 338 H706" stroke="#ff851b" stroke-opacity=".5" stroke-width="1.5"/>
   <rect x="652" y="332" width="12" height="12" rx="3" fill="#ff851b"/>
 
-  <!-- The heart badge: support, once the page is finished -->
+  <!-- The lifebuoy badge: help, once the page is finished -->
   <circle cx="592" cy="322" r="30" fill="#2a1a0c" stroke="#ff851b" stroke-width="2"/>
-  <path d="M12 20.5S3.5 15.5 3.5 9.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.6c0 5.9-8.5 10.9-8.5 10.9Z" transform="translate(578 308) scale(1.15)" fill="#ff851b"/>
+  <g transform="rotate(20 592 322)">
+    <circle cx="592" cy="322" r="15" fill="none" stroke="#ff851b" stroke-width="7" stroke-dasharray="24 7"/>
+    <circle cx="592" cy="322" r="7.5" fill="#2a1a0c"/>
+  </g>
 
   <!-- Traffic cone at bottom-left, marking the worksite -->
   <rect x="118" y="356" width="82" height="10" rx="3" fill="#ff851b" fill-opacity=".8"/>

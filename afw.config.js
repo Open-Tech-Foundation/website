@@ -15,7 +15,7 @@ export default defineDocsConfig({
       { label: "Home", href: "/" },
       { label: "Projects", href: "/projects" },
       { label: "Blog", href: "/blog" },
-      { label: "Support", href: "/support" },
+      { label: "🛟 Support", href: "/support" },
     ],
   },
 
