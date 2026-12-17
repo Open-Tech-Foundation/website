@@ -180,6 +180,23 @@ export const projects = [
     internalDependencies: ["js-std"],
   },
   {
+    id: "typeset",
+    name: "Typeset",
+    division: "software",
+    category: "documents",
+    status: "alpha",
+    lang: "Rust",
+    license: "Apache-2.0",
+    featured: true,
+    banner: "/img/banners/typeset.svg",
+    tagline: "Lay out JSX with Tailwind classes into PDFs, SVGs and images: pure Rust, built for untrusted input.",
+    detail:
+      "You describe a page as a tree of elements with the Tailwind classes you would write for a browser — as JSON, or built in Rust — and Typeset lays it out the way the browser would, breaks it into pages, and draws it: a paginated PDF, or a single-page SVG or image. Block, inline, flex, grid and table layout with real pagination, no browser and no unsafe code; an unsupported class is an error that names the node, and input limits and fuzzing keep hostile input safe.",
+    href: `${GH}/Typeset`,
+    crates: "otf-typeset",
+    internalDependencies: ["fonts", "pdf", "pixels", "2d-engine"],
+  },
+  {
     id: "js-std",
     name: "JS Standard Library",
     division: "software",
@@ -272,7 +289,7 @@ export const projects = [
     status: "alpha",
     lang: "Rust",
     license: "Apache-2.0",
-    featured: true,
+    featured: false,
     banner: "/img/banners/win-runner.svg",
     tagline: "Run Windows command-line programs outside Windows.",
     detail:
