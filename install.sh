@@ -6,7 +6,8 @@
 #
 # Installs both binaries by default — `esrun`, the server runtime, and `esdev`,
 # the development toolchain — into ~/.es-runtime/bin, verifying each SHA-256
-# checksum when the release ships one.
+# checksum against the release's checksums.txt. An archive that cannot be
+# verified is not installed, as with `esdev upgrade`.
 #
 #   --only=esrun          just the server runtime (what a server or CI image wants)
 #   --only=esdev          just the development binary
@@ -150,24 +151,24 @@ install_one() {
   curl -fSL --progress-bar "$url" -o "$tmp/$name.tar.gz" ||
     err "download failed — is there a $bin release asset for $target?"
 
-  # Checksums, when present, live in one `checksums.txt` per release
-  # (`<hash>  <archive>` lines); pull out the line for our archive and verify
-  # it. A release without a checksums.txt is not fatal — verification is
-  # skipped.
+  # Every release lists its archives' SHA-256 in one `checksums.txt`
+  # (`<hash>  <archive>` lines). An archive that cannot be checked against it
+  # is not installed — the same rule `esdev upgrade` keeps.
   sums_url="https://github.com/$REPO/releases/download/${tag}/checksums.txt"
-  if curl -fsSL "$sums_url" -o "$tmp/checksums.txt" 2>/dev/null &&
-    grep " ${name}.tar.gz\$" "$tmp/checksums.txt" > "$tmp/$name.tar.gz.sha256"; then
-    if command -v shasum >/dev/null 2>&1; then
-      (cd "$tmp" && shasum -a 256 -c "$name.tar.gz.sha256" >/dev/null) ||
-        err "checksum verification failed"
-    elif command -v sha256sum >/dev/null 2>&1; then
-      (cd "$tmp" && sha256sum -c "$name.tar.gz.sha256" >/dev/null) ||
-        err "checksum verification failed"
-    fi
-    dim "  checksum verified"
+  curl -fsSL "$sums_url" -o "$tmp/checksums.txt" ||
+    err "$bin ${tag#*@} publishes no checksums.txt; refusing to install it unverified"
+  grep " ${name}.tar.gz\$" "$tmp/checksums.txt" > "$tmp/$name.tar.gz.sha256" ||
+    err "checksums.txt does not list $name.tar.gz; refusing to install it"
+  if command -v sha256sum >/dev/null 2>&1; then
+    (cd "$tmp" && sha256sum -c "$name.tar.gz.sha256" >/dev/null) ||
+      err "checksum verification failed"
+  elif command -v shasum >/dev/null 2>&1; then
+    (cd "$tmp" && shasum -a 256 -c "$name.tar.gz.sha256" >/dev/null) ||
+      err "checksum verification failed"
   else
-    dim "  no checksums.txt for this release — skipping verification"
+    err "sha256sum or shasum is required to verify the download"
   fi
+  dim "  checksum verified"
 
   # The archive holds the binary at its root.
   tar -xzf "$tmp/$name.tar.gz" -C "$tmp"
@@ -197,6 +198,33 @@ if [ -d "$LEGACY_BIN_DIR" ] && [ "$LEGACY_BIN_DIR" != "$BIN_DIR" ]; then
 fi
 
 # Suggest a PATH entry if it isn't already there.
+#
+# fish reads neither ~/.bashrc nor POSIX `export` lines, so it gets a file of
+# its own in conf.d: fish sources every file there at startup, the file is ours
+# alone (re-running overwrites it rather than appending a duplicate), and
+# uninstalling is deleting it. `fish_add_path` (fish 3.2+) skips a directory
+# already in PATH.
+case "${SHELL:-}" in
+  */fish)
+    shell_profile="${XDG_CONFIG_HOME:-$HOME/.config}/fish/conf.d/es-runtime.fish"
+    path_line="fish_add_path \"$BIN_DIR\""
+    ;;
+  *)
+    shell_profile=""
+    case "${SHELL:-}" in
+      */zsh) shell_profile="$HOME/.zshrc" ;;
+      */bash) shell_profile="$HOME/.bashrc" ;;
+      *)
+        if [ -f "$HOME/.bashrc" ]; then shell_profile="$HOME/.bashrc"
+        elif [ -f "$HOME/.zshrc" ]; then shell_profile="$HOME/.zshrc"
+        elif [ -f "$HOME/.profile" ]; then shell_profile="$HOME/.profile"
+        fi
+        ;;
+    esac
+    path_line="export PATH=\"$BIN_DIR:\$PATH\""
+    ;;
+esac
+
 case ":$PATH:" in
   *":$BIN_DIR:"*) ;;
   *)
@@ -207,37 +235,32 @@ case ":$PATH:" in
       # openable (a container without a controlling terminal), where the read
       # fails and the manual instructions below are the right answer anyway.
       if read -r ans < /dev/tty 2>/dev/null && { [ "$ans" = "y" ] || [ "$ans" = "Y" ]; }; then
-        shell_profile=""
-        case "${SHELL:-}" in
-          */zsh) shell_profile="$HOME/.zshrc" ;;
-          */bash) shell_profile="$HOME/.bashrc" ;;
-          *)
-            if [ -f "$HOME/.bashrc" ]; then shell_profile="$HOME/.bashrc"
-            elif [ -f "$HOME/.zshrc" ]; then shell_profile="$HOME/.zshrc"
-            elif [ -f "$HOME/.profile" ]; then shell_profile="$HOME/.profile"
-            fi
-            ;;
-        esac
-        if [ -n "$shell_profile" ]; then
-          echo "" >> "$shell_profile"
-          echo "# ES Runtime" >> "$shell_profile"
-          echo "export PATH=\"$BIN_DIR:\$PATH\"" >> "$shell_profile"
+        if [ -z "$shell_profile" ]; then
+          echo
+          echo "Could not determine shell profile. Please add it manually:"
+          bold "  $path_line"
+        elif [ "${shell_profile##*.}" = fish ]; then
+          mkdir -p "$(dirname "$shell_profile")"
+          printf '# ES Runtime\n%s\n' "$path_line" > "$shell_profile"
           echo
           bold "Added PATH to $shell_profile"
           dim "Restart your terminal or run: source $shell_profile"
         else
+          echo "" >> "$shell_profile"
+          echo "# ES Runtime" >> "$shell_profile"
+          echo "$path_line" >> "$shell_profile"
           echo
-          echo "Could not determine shell profile. Please add it manually:"
-          bold "  export PATH=\"$BIN_DIR:\$PATH\""
+          bold "Added PATH to $shell_profile"
+          dim "Restart your terminal or run: source $shell_profile"
         fi
       else
         echo
         echo "Please add it manually:"
-        bold "  export PATH=\"$BIN_DIR:\$PATH\""
+        bold "  $path_line"
       fi
     else
       echo "Please add it manually:"
-      bold "  export PATH=\"$BIN_DIR:\$PATH\""
+      bold "  $path_line"
     fi
     ;;
 esac

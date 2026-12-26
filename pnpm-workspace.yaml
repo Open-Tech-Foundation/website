@@ -6,9 +6,11 @@ allowBuilds:
   esbuild: true
   workerd: true
 
+# Released the same day the site moved onto them; pnpm holds back
+# versions younger than its minimum release age otherwise.
 minimumReleaseAgeExclude:
-  - '@opentf/afw-cli@1.31.0 || 1.32.0'
-  - '@opentf/afw-compiler@0.21.0'
-  - '@opentf/afw-docs@0.31.0'
-  - '@opentf/afw@0.33.0'
-  - '@opentf/esdev-plugin-afw@0.5.0'
+  - '@opentf/afw-compiler@0.31.0'
+  - '@opentf/afw-docs@0.44.0'
+  - '@opentf/afw@0.45.0'
+  - '@opentf/esdev-plugin-afw@0.16.0'
+  - '@opentf/afw-ui@0.4.0'

@@ -1,4 +1,5 @@
 import { Link, router, RawHtml } from "@opentf/afw";
+import { VisuallyHidden } from "@opentf/afw-ui";
 import Icon from "../../components/Icon.jsx";
 import LangIcon from "../../components/LangIcon.jsx";
 import NpmMark from "../../components/NpmMark.jsx";
@@ -18,7 +19,7 @@ import { fetchDocSource, renderMarkdown, stripReadmeHeader } from "../../lib/doc
 const README_CACHE = new Map();
 
 // One page per project at /projects/<id>. `getStaticPaths` enumerates them so
-// `esdev build` (site-ssg target) pre-renders each with its own <head>; without it a dynamic route
+// `esdev build` pre-renders each with its own <head>; without it a dynamic route
 // produces no static HTML.
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.id } }));
@@ -243,7 +244,7 @@ export default function ProjectPage() {
                         <Icon name={link.icon} size={16} />
                       )}
                       {link.label}
-                      <span class="sr-only">(opens in new tab)</span>
+                      <VisuallyHidden>(opens in new tab)</VisuallyHidden>
                     </a>
                   ))}
                 </div>

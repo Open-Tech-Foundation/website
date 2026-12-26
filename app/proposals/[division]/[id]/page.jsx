@@ -2,7 +2,7 @@ import { proposals } from "../../../data/projects.js";
 import DocPage from "../../../components/DocPage.jsx";
 
 // One page per proposal at /proposals/<division>/<id>. `getStaticPaths` enumerates
-// them so `esdev build` (site-ssg target) pre-renders each with its own <head>;
+// them so `esdev build` pre-renders each with its own <head>;
 // without it a dynamic route produces no static HTML and the URL answers 404 to
 // crawlers even though it renders client-side.
 export function getStaticPaths() {

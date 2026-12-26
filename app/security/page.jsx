@@ -1,3 +1,5 @@
+import { VisuallyHidden } from "@opentf/afw-ui";
+
 export const metadata = {
   title: "Security",
   description:
@@ -85,7 +87,7 @@ export default function SecurityPage() {
                 class="font-semibold text-[var(--accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--afw-accent)] rounded"
               >
                 Open Tech Foundation
-                <span class="sr-only">(opens in new tab)</span>
+                <VisuallyHidden>(opens in new tab)</VisuallyHidden>
               </a>{" "}
               organization on GitHub. For anything else, reach out through the{" "}
               <a

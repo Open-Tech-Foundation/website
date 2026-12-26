@@ -1,4 +1,5 @@
 import { Link } from "@opentf/afw";
+import { VisuallyHidden } from "@opentf/afw-ui";
 import Icon from "../components/Icon.jsx";
 
 export const metadata = {
@@ -72,7 +73,7 @@ export default function SupportPage() {
               >
                 <Icon name="chat" size={16} />
                 GitHub Discussions
-                <span class="sr-only">(opens in new tab)</span>
+                <VisuallyHidden>(opens in new tab)</VisuallyHidden>
               </a>
               <Link href="/projects" class={OUTLINE_LINK}>
                 <Icon name="code" size={16} />

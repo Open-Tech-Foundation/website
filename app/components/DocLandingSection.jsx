@@ -1,4 +1,5 @@
 import { Link } from "@opentf/afw";
+import { Badge, VisuallyHidden } from "@opentf/afw-ui";
 import Icon from "./Icon.jsx";
 import { divisions, docCount } from "../data/projects.js";
 
@@ -44,14 +45,14 @@ export default function DocLandingSection(props) {
               </div>
 
               <div class="flex shrink-0 flex-col items-end gap-3">
-                <span
+                <Badge
                   class="inline-flex items-center px-2.5 py-0.5 rounded-full border border-[var(--afw-border)] text-xs font-bold text-[var(--afw-text-muted)]"
                 >
                   {docCount(kind.id, d.id)}
                   <span class="ml-1 font-medium lowercase">
                     {kind.nounPlural}
                   </span>
-                </span>
+                </Badge>
                 <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-text)]">
                   {kind.readCta}
                   <Icon name="arrow" size={13} weight={2.4} />
@@ -69,7 +70,7 @@ export default function DocLandingSection(props) {
             >
               <Icon name="github" size={16} />
               {kind.submitCta}
-              <span class="sr-only">(opens in new tab)</span>
+              <VisuallyHidden>(opens in new tab)</VisuallyHidden>
             </a>
           </div>
         </div>

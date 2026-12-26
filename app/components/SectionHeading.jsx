@@ -1,4 +1,5 @@
 // Centred section header: eyebrow, title, and an optional lead paragraph.
+import { Heading } from "@opentf/afw-ui";
 export default function SectionHeading(props) {
   return (
     <div class="text-center space-y-3 max-w-2xl mx-auto">
@@ -7,9 +8,9 @@ export default function SectionHeading(props) {
           {props.eyebrow}
         </p>
       ) : null}
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-[var(--afw-text)]">
+      <Heading level={2} class="text-3xl md:text-4xl font-bold tracking-tight text-[var(--afw-text)]">
         {props.title}
-      </h2>
+      </Heading>
       {props.lead ? (
         <p class="text-[var(--afw-text-muted)] leading-relaxed">{props.lead}</p>
       ) : null}

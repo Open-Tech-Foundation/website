@@ -1,4 +1,5 @@
 import { Link } from "@opentf/afw";
+import { Badge, Card, VisuallyHidden } from "@opentf/afw-ui";
 import Icon from "./Icon.jsx";
 import LangIcon from "./LangIcon.jsx";
 import ProjectBanner from "./ProjectBanner.jsx";
@@ -26,7 +27,7 @@ export default function ProjectCard(props) {
   const href = `/projects/${p.id}`;
 
   return (
-    <div class="group relative h-full flex flex-col rounded-2xl border border-[var(--afw-border)] bg-white dark:bg-[var(--afw-bg-elevated)] overflow-hidden transition-colors hover:border-[var(--afw-accent)]/40 focus-within:border-[var(--afw-accent)]/40 focus-within:ring-2 focus-within:ring-[var(--afw-accent)]/20">
+    <Card class="group relative h-full flex flex-col rounded-2xl border border-[var(--afw-border)] bg-white dark:bg-[var(--afw-bg-elevated)] overflow-hidden transition-colors hover:border-[var(--afw-accent)]/40 focus-within:border-[var(--afw-accent)]/40 focus-within:ring-2 focus-within:ring-[var(--afw-accent)]/20">
       {props.banner ? <ProjectBanner item={p} eager={props.eager} /> : null}
 
       <div class="flex flex-col gap-3 p-6 flex-1 min-h-64">
@@ -39,12 +40,12 @@ export default function ProjectCard(props) {
               {p.name}
             </Link>
           </h3>
-          <span
+          <Badge
             class={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${status.cls}`}
           >
             {status.icon ? <Icon name={status.icon} size={12} /> : null}
             {status.label}
-          </span>
+          </Badge>
         </div>
 
         <p class="text-sm text-[var(--afw-text-muted)] leading-relaxed">
@@ -72,7 +73,7 @@ export default function ProjectCard(props) {
             >
               <Icon name="github" size={14} />
               Source
-              <span class="sr-only">(opens in new tab)</span>
+              <VisuallyHidden>(opens in new tab)</VisuallyHidden>
             </a>
 
             {p.site ? (
@@ -84,7 +85,7 @@ export default function ProjectCard(props) {
               >
                 <Icon name="globe" size={14} />
                 Website
-                <span class="sr-only">(opens in new tab)</span>
+                <VisuallyHidden>(opens in new tab)</VisuallyHidden>
               </a>
             ) : null}
 
@@ -100,6 +101,6 @@ export default function ProjectCard(props) {
           </div>
         )}
       </div>
-    </div>
+    </Card>
   );
 }

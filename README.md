@@ -17,10 +17,15 @@ open source, open data, open standards, and open protocols — for the public go
 - **[`@opentf/afw-docs`](https://afw.opentechf.org/docs/packages/afw-docs)** — supplies the
   navbar, footer, and the light/dark theme tokens, so this site and the framework site
   share one visual language
+- **[`@opentf/afw-ui`](https://afw.opentechf.org/ui)** — headless interactive components
+  (the division tabs, content switch, filter fields/checkboxes, cards, badges, empty
+  states), styled with this site's Tailwind classes rather than `@opentf/afw-ui-theme`,
+  whose generic look would fight the design above (see the note in `global.css`)
 - **Tailwind CSS v4** — utilities, on top of the theme's `--afw-*` design tokens
 - **Cloudflare Workers** — static asset hosting
 
-Every route is pre-rendered to static HTML (`esdev build` via the `site-ssg` target), so
+Every route is pre-rendered to static HTML (`esdev build` — the AFW plugin prerenders
+static sites itself), so
 the pages carry their full content and `<head>` before any JavaScript runs.
 
 ## Structure
@@ -47,7 +52,7 @@ app/
     principles.js     the eight principles (rendered on the home page)
   global.css          Tailwind entry, brand + accessible accent tokens, footer tokens
 afw.config.js         site URL, navbar links, brand
-esdev.json            build config: @opentf/esdev-plugin-afw + the SSG site target
+esdev.json            build config: @opentf/esdev-plugin-afw + @opentf/afw-docs/build
 entry.js              client bootstrap (mountApp)
 index.html            app shell + the no-flash theme bootstrap
 install.sh            ES-Runtime's esdev installer (copied verbatim from upstream)
@@ -87,7 +92,7 @@ Append an entry to `projects`:
   actually does. A project added without one falls back to a generated panel in the same
   visual language until its own banner is drawn.
 
-A page at `/projects/<id>` is generated automatically — the SSG crawler enumerates the
+A page at `/projects/<id>` is generated automatically — the prerender enumerates the
 `projects` array, so no route needs adding.
 
 ### Adding a proposal or specification
@@ -111,7 +116,7 @@ pnpm dev        # esdev start
 ## Build
 
 ```bash
-pnpm build      # esdev build — client bundle + SSG pass
+pnpm build      # esdev build — client bundle + prerender pass
 ```
 
 Outputs to `dist/` — one pre-rendered `.html` per route, plus `sitemap.xml`,
@@ -131,8 +136,7 @@ and [AFW](https://github.com/Open-Tech-Foundation/AFW) sites:
 
 The script fetches full git history when the clone is shallow (so "Last updated" dates
 and `sitemap.xml`'s `<lastmod>` come from real commit history), installs esdev through
-this checkout's `install.sh` (the `@opentf/afw-cli` package is the build library, not
-the `esdev` CLI), pins pnpm from `packageManager`, and runs
+this checkout's `install.sh`, pins pnpm from `packageManager`, and runs
 `pnpm install --frozen-lockfile` before the build. `install.sh` is copied verbatim from
 ES-Runtime; re-copy it to pick up upstream fixes.
 

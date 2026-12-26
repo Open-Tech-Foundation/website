@@ -1,4 +1,20 @@
 import { Link, onMount } from "@opentf/afw";
+import {
+  Badge,
+  Button,
+  Card,
+  Checkbox,
+  CheckboxGroup,
+  EmptyState,
+  Field,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+  TextField,
+  ToggleGroup,
+  ToggleItem,
+} from "@opentf/afw-ui";
 import Icon from "./Icon.jsx";
 import ProjectCard from "./ProjectCard.jsx";
 import {
@@ -25,60 +41,50 @@ const DOC_STATUSES = DOC_STATUS_ORDER.map((key) => ({ value: key, label: DOC_STA
 
 function FilterPanel(props) {
   return (
-    <div class="space-y-6">
+    <div class="filter-panel flex flex-col gap-6">
       <div class="flex items-center justify-between gap-3">
         <div>
           <p class="text-sm font-bold text-[var(--afw-text)]">Filter</p>
           <p class="mt-1 text-xs text-[var(--afw-text-muted)]">Narrow the list.</p>
         </div>
-        <button
-          type="button"
+        <Button
+          variant="link"
           onclick={() => props.onClear()}
           disabled={!props.hasActiveFilters}
           class="shrink-0 text-xs font-semibold text-[var(--accent-text)] disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--afw-accent)] rounded"
         >
           Clear
-        </button>
+        </Button>
       </div>
 
-      <div class="space-y-2">
-        <label for={`f-search-${props.idPrefix}`} class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--afw-text-muted)]">
-          Search
-        </label>
-        <input
-          id={`f-search-${props.idPrefix}`}
+      <Field label="Search" class="flex flex-col gap-2">
+        <TextField
           type="search"
           value={props.search}
           placeholder="Search"
           aria-label="Search"
-          oninput={(e) => props.onSearch(e)}
+          onValueChange={(v) => props.onSearchValue(v)}
           class="w-full px-3 py-2 rounded-lg border border-[var(--afw-border)] bg-[var(--afw-bg)] text-sm text-[var(--afw-text)] placeholder:text-[var(--afw-text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--afw-accent)]"
         />
-      </div>
+      </Field>
 
       {props.sections.map((section) => (
-        <fieldset key={section.key} class="space-y-3">
-          <legend class="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--afw-text-muted)]">
-            {section.label}
-          </legend>
-          <div class="space-y-2.5">
-            {section.options.map((option) => {
-              const inputId = `f-${props.idPrefix}-${section.key}-${option.value}`;
-              return (
-                <label key={option.value} for={inputId} class="flex items-center gap-2.5 text-sm text-[var(--afw-text)] cursor-pointer">
-                  <input
-                    id={inputId}
-                    type="checkbox"
-                    checked={props.filters[section.key]?.includes(option.value)}
-                    onchange={() => props.onToggle(section.key, option.value)}
-                    class="size-4 accent-[var(--afw-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--afw-accent)] focus-visible:ring-offset-2"
-                  />
-                  <span>{option.label}</span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
+        <CheckboxGroup
+          key={section.key}
+          label={section.label}
+          value={props.filters[section.key] ?? []}
+          onValueChange={(v) => props.onSectionChange(section.key, v)}
+        >
+          {section.options.map((option) => (
+            <Checkbox
+              key={option.value}
+              id={`f-${props.idPrefix}-${section.key}-${option.value}`}
+              value={option.value}
+            >
+              {option.label}
+            </Checkbox>
+          ))}
+        </CheckboxGroup>
       ))}
     </div>
   );
@@ -89,17 +95,17 @@ function DocCard(props) {
   const kind = props.kind;
 
   return (
-    <div class="relative group p-4 rounded-2xl border border-[var(--afw-border)] bg-[var(--afw-bg-surface)] transition-colors hover:border-[var(--afw-accent)]/40 focus-within:border-[var(--afw-accent)]/40 focus-within:ring-2 focus-within:ring-[var(--afw-accent)]/20">
+    <Card class="relative group p-4 rounded-2xl border border-[var(--afw-border)] bg-[var(--afw-bg-surface)] transition-colors hover:border-[var(--afw-accent)]/40 focus-within:border-[var(--afw-accent)]/40 focus-within:ring-2 focus-within:ring-[var(--afw-accent)]/20">
       <div class="flex items-start justify-between gap-2">
         <p class="font-mono text-[10px] text-[var(--afw-text-muted)]">
           {kind.itemLabel} {p.id}
         </p>
-        <span
+        <Badge
           class={`shrink-0 inline-flex items-center px-1.5 py-0.5 rounded-full border text-[9px] font-bold uppercase tracking-wider ${DOC_STATUS[p.status].cls}`}
           title={DOC_STATUS[p.status].hint}
         >
           {p.status}
-        </span>
+        </Badge>
       </div>
 
       <h3 class="mt-1.5 text-sm font-bold text-[var(--afw-text)] leading-snug">
@@ -131,7 +137,7 @@ function DocCard(props) {
           Source
         </a>
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -161,14 +167,19 @@ export default function DivisionTabs(props) {
     };
   });
 
-  function toggleFilter(key, value) {
-    const selected = filters[key];
-    filters = {
-      ...filters,
-      [key]: selected.includes(value)
-        ? selected.filter((item) => item !== value)
-        : [...selected, value],
-    };
+  function setFilterSection(key, values) {
+    filters = { ...filters, [key]: values };
+  }
+
+  // afw-ui Tabs owns the arrow/Home/End keyboard behaviour (focusgroup) and
+  // selection-follows-focus; switching division also returns the content
+  // switch to the projects list, as the hand-rolled tabs did.
+  function selectDivision(id) {
+    const i = divisions.findIndex((d) => d.id === id);
+    if (i >= 0) {
+      active = i;
+      contentTab = "projects";
+    }
   }
 
   function clearFilters() {
@@ -178,27 +189,6 @@ export default function DivisionTabs(props) {
 
   function hasActiveFilters() {
     return Boolean(search.trim()) || Object.values(filters).some((values) => values.length > 0);
-  }
-
-  function onKeyDown(e, i) {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      const dir = e.key === "ArrowRight" ? 1 : -1;
-      const next = (i + dir + divisions.length) % divisions.length;
-      active = next;
-      contentTab = "projects";
-      document.getElementById(`division-tab-${divisions[next].id}`)?.focus();
-    } else if (e.key === "Home") {
-      e.preventDefault();
-      active = 0;
-      contentTab = "projects";
-      document.getElementById(`division-tab-${divisions[0].id}`)?.focus();
-    } else if (e.key === "End") {
-      e.preventDefault();
-      active = divisions.length - 1;
-      contentTab = "projects";
-      document.getElementById(`division-tab-${divisions[divisions.length - 1].id}`)?.focus();
-    }
   }
 
   function scrollFilter(e) {
@@ -294,9 +284,9 @@ export default function DivisionTabs(props) {
               filters={filters}
               search={search}
               hasActiveFilters={hasActiveFilters()}
-              onToggle={toggleFilter}
+              onSectionChange={setFilterSection}
               onClear={clearFilters}
-              onSearch={(e) => (search = e.currentTarget.value)}
+              onSearchValue={(v) => (search = v)}
             />
           </div>
         </aside>
@@ -309,7 +299,7 @@ export default function DivisionTabs(props) {
           </summary>
           <div
             onwheel={scrollFilter}
-            class="pt-5 max-h-[60vh] overflow-y-auto overscroll-contain"
+            class="pt-5 pe-3 max-h-[60vh] overflow-y-auto overscroll-contain"
           >
             <FilterPanel
               idPrefix="mobile"
@@ -317,15 +307,17 @@ export default function DivisionTabs(props) {
               filters={filters}
               search={search}
               hasActiveFilters={hasActiveFilters()}
-              onToggle={toggleFilter}
+              onSectionChange={setFilterSection}
               onClear={clearFilters}
-              onSearch={(e) => (search = e.currentTarget.value)}
+              onSearchValue={(v) => (search = v)}
             />
           </div>
         </details>
       ) : null}
 
-      <div class={props.grouped ? "min-w-0 space-y-8" : "contents"}>
+      <div class={props.grouped ? "min-w-0" : "contents"}>
+      <Tabs value={divisions[active].id} onValueChange={selectDivision}>
+      <div class="space-y-8">
       {/* Heading + division tabs on same line */}
       {props.grouped ? (
         <div class="flex flex-wrap items-center justify-between gap-4">
@@ -338,66 +330,28 @@ export default function DivisionTabs(props) {
             </h1>
           </div>
 
-          <div
-            class="flex flex-wrap gap-2"
-            role="tablist"
-            aria-label="Project divisions"
-          >
-            {divisions.map((d, i) => (
-              <button
-                key={d.id}
-                type="button"
-                role="tab"
-                id={`division-tab-${d.id}`}
-                aria-selected={active === i}
-                aria-controls={`division-panel-${d.id}`}
-                tabindex={active === i ? 0 : -1}
-                onkeydown={(e) => onKeyDown(e, i)}
-                class={
-                  active === i
-                    ? "px-5 py-2 rounded-full border border-[var(--afw-accent)] bg-[var(--afw-accent-soft)] text-[var(--accent-text)] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--afw-accent)] focus-visible:ring-offset-2"
-                    : "px-5 py-2 rounded-full border border-[var(--afw-border)] text-[var(--afw-text-muted)] text-sm font-bold hover:border-[var(--afw-accent)]/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--afw-accent)] focus-visible:ring-offset-2"
-                }
-                onclick={() => { active = i; contentTab = "projects"; }}
-              >
+          <TabList aria-label="Project divisions" class="flex flex-wrap gap-2">
+            {divisions.map((d) => (
+              <Tab key={d.id} value={d.id} class="division-tab">
                 <span class="inline-flex items-center gap-2">
                   <Icon name={d.icon} size={15} weight={2} />
                   {d.name}
                 </span>
-              </button>
+              </Tab>
             ))}
-          </div>
+          </TabList>
         </div>
       ) : (
-        <div
-          class="flex justify-center gap-2"
-          role="tablist"
-          aria-label="Project divisions"
-        >
-          {divisions.map((d, i) => (
-            <button
-              key={d.id}
-              type="button"
-              role="tab"
-              id={`division-tab-${d.id}`}
-              aria-selected={active === i}
-              aria-controls={`division-panel-${d.id}`}
-              tabindex={active === i ? 0 : -1}
-              onkeydown={(e) => onKeyDown(e, i)}
-              class={
-                active === i
-                  ? "px-5 py-2 rounded-full border border-[var(--afw-accent)] bg-[var(--afw-accent-soft)] text-[var(--accent-text)] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--afw-accent)] focus-visible:ring-offset-2"
-                  : "px-5 py-2 rounded-full border border-[var(--afw-border)] text-[var(--afw-text-muted)] text-sm font-bold hover:border-[var(--afw-accent)]/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--afw-accent)] focus-visible:ring-offset-2"
-              }
-              onclick={() => { active = i; contentTab = "projects"; }}
-            >
+        <TabList aria-label="Project divisions" class="flex justify-center gap-2">
+          {divisions.map((d) => (
+            <Tab key={d.id} value={d.id} class="division-tab">
               <span class="inline-flex items-center gap-2">
                 <Icon name={d.icon} size={15} weight={2} />
                 {d.name}
               </span>
-            </button>
+            </Tab>
           ))}
-        </div>
+        </TabList>
       )}
 
       {/* Division panels */}
@@ -405,45 +359,24 @@ export default function DivisionTabs(props) {
         const did = g.division.id;
 
         return (
-          <div
-            key={g.division.id}
-            id={`division-panel-${did}`}
-            role="tabpanel"
-            aria-labelledby={`division-tab-${did}`}
-            hidden={active !== i}
-            class={active === i ? "space-y-8 js-tabs" : "hidden js-tabs"}
-          >
-            {/* Content tabs — the project index only; the home page lists featured projects flat */}
+          <TabPanel key={g.division.id} value={did} class="space-y-8">
+            {/* Content switch — the project index only; the home page lists featured projects flat */}
             {props.grouped ? (
-              <div class="flex gap-1.5 p-1 mx-auto rounded-xl border border-[var(--afw-border)] bg-[var(--afw-bg-surface)] w-fit">
-                <button
-                  type="button"
-                  aria-pressed={contentTab === "projects"}
-                  onclick={() => (contentTab = "projects")}
-                  class={
-                    contentTab === "projects"
-                      ? "px-4 py-1.5 rounded-lg text-xs font-bold bg-[var(--afw-accent-soft)] text-[var(--accent-text)] transition-colors"
-                      : "px-4 py-1.5 rounded-lg text-xs font-bold text-[var(--afw-text-muted)] hover:text-[var(--afw-text)] transition-colors"
-                  }
-                >
+              <ToggleGroup
+                label="Content type"
+                value={contentTab}
+                onValueChange={(v) => (contentTab = v)}
+                class="content-toggle flex gap-1.5 p-1 mx-auto rounded-xl border border-[var(--afw-border)] bg-[var(--afw-bg-surface)] w-fit"
+              >
+                <ToggleItem value="projects">
                   Projects <span class="ml-1 text-xs font-semibold opacity-70">({g.items.length})</span>
-                </button>
+                </ToggleItem>
                 {DOC_KIND_LIST.map((kind) => (
-                  <button
-                    key={kind.id}
-                    type="button"
-                    aria-pressed={contentTab === kind.id}
-                    onclick={() => (contentTab = kind.id)}
-                    class={
-                      contentTab === kind.id
-                        ? "px-4 py-1.5 rounded-lg text-xs font-bold bg-[var(--afw-accent-soft)] text-[var(--accent-text)] transition-colors"
-                        : "px-4 py-1.5 rounded-lg text-xs font-bold text-[var(--afw-text-muted)] hover:text-[var(--afw-text)] transition-colors"
-                    }
-                  >
+                  <ToggleItem key={kind.id} value={kind.id}>
                     {kind.label} <span class="ml-1 text-xs font-semibold opacity-70">({docCount(kind.id, did)})</span>
-                  </button>
+                  </ToggleItem>
                 ))}
-              </div>
+              </ToggleGroup>
             ) : null}
 
             {/* Projects content */}
@@ -508,20 +441,19 @@ export default function DivisionTabs(props) {
                 ) : null}
 
                 {docItemsFor(did).length === 0 && !hasActiveFilters() ? (
-                  <div class="p-10 rounded-2xl border border-dashed border-[var(--afw-border)] text-center space-y-3">
-                    <h3 class="font-bold text-[var(--afw-text)]">
-                      No {g.division.name.toLowerCase()} {contentTab === "proposals" ? "proposals" : "specifications"} yet
-                    </h3>
-                    <p class="text-sm text-[var(--afw-text-muted)] leading-relaxed max-w-md mx-auto">
-                      {DOC_KIND_LIST.find((k) => k.id === contentTab)?.emptyBody}
-                    </p>
-                  </div>
+                  <EmptyState
+                    title={`No ${g.division.name.toLowerCase()} ${contentTab === "proposals" ? "proposals" : "specifications"} yet`}
+                    description={DOC_KIND_LIST.find((k) => k.id === contentTab)?.emptyBody}
+                    class="p-10 rounded-2xl border border-dashed border-[var(--afw-border)] text-center space-y-3"
+                  />
                 ) : null}
               </div>
             )}
-          </div>
+          </TabPanel>
         );
       })}
+      </div>
+      </Tabs>
       </div>
     </div>
   );

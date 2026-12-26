@@ -1,4 +1,5 @@
 import { Link } from "@opentf/afw";
+import { Badge, Card, EmptyState, VisuallyHidden } from "@opentf/afw-ui";
 import Icon from "./Icon.jsx";
 import { DOC_STATUS } from "../data/projects.js";
 
@@ -29,7 +30,7 @@ export default function DocIndexSection(props) {
       <section class="px-6 py-16">
         <div class="max-w-3xl mx-auto space-y-4">
           {items.map((p) => (
-            <div key={p.id} class="relative group p-6 rounded-2xl border border-[var(--afw-border)] bg-[var(--afw-bg-surface)] transition-colors hover:border-[var(--afw-accent)]/40 focus-within:border-[var(--afw-accent)]/40 focus-within:ring-2 focus-within:ring-[var(--afw-accent)]/20">
+            <Card key={p.id} class="relative group p-6 rounded-2xl border border-[var(--afw-border)] bg-[var(--afw-bg-surface)] transition-colors hover:border-[var(--afw-accent)]/40 focus-within:border-[var(--afw-accent)]/40 focus-within:ring-2 focus-within:ring-[var(--afw-accent)]/20">
               <div class="flex items-start justify-between gap-4">
                 <div class="space-y-2">
                   <p class="font-mono text-xs text-[var(--afw-text-muted)]">
@@ -48,12 +49,12 @@ export default function DocIndexSection(props) {
                     </Link>
                   </h2>
                 </div>
-                <span
+                <Badge
                   class={`shrink-0 inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${DOC_STATUS[p.status].cls}`}
                   title={DOC_STATUS[p.status].hint}
                 >
                   {p.status}
-                </span>
+                </Badge>
               </div>
 
               <p class="mt-3 text-sm text-[var(--afw-text-muted)] leading-relaxed">
@@ -75,25 +76,22 @@ export default function DocIndexSection(props) {
                 >
                   <Icon name="github" size={14} />
                   Source
-                  <span class="sr-only">(opens in new tab)</span>
+                  <VisuallyHidden>(opens in new tab)</VisuallyHidden>
                 </a>
 
                 {p.license ? (
                   <span class="ml-auto text-[var(--afw-text-muted)]">{p.license}</span>
                 ) : null}
               </div>
-            </div>
+            </Card>
           ))}
 
           {items.length === 0 ? (
-            <div class="p-10 rounded-2xl border border-dashed border-[var(--afw-border)] text-center space-y-3">
-              <h2 class="font-bold text-[var(--afw-text)]">
-                No {division.name.toLowerCase()} {kind.plural} yet
-              </h2>
-              <p class="text-sm text-[var(--afw-text-muted)] leading-relaxed max-w-md mx-auto">
-{kind.emptyBody}
-              </p>
-            </div>
+            <EmptyState
+              title={`No ${division.name.toLowerCase()} ${kind.plural} yet`}
+              description={kind.emptyBody}
+              class="p-10 rounded-2xl border border-dashed border-[var(--afw-border)] text-center space-y-3"
+            />
           ) : null}
 
           <div class="flex flex-wrap justify-center gap-3 pt-6">
@@ -105,7 +103,7 @@ export default function DocIndexSection(props) {
             >
               <Icon name="github" size={16} />
               {kind.submitCta}
-              <span class="sr-only">(opens in new tab)</span>
+              <VisuallyHidden>(opens in new tab)</VisuallyHidden>
             </a>
             <Link
               href="/projects"

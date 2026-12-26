@@ -8,11 +8,6 @@
       "module": "@opentf/afw-docs/build",
       "export": "afwDocsPlugin",
       "options": { "appDir": "app" }
-    },
-    {
-      "module": "@opentf/afw-cli/ssg",
-      "export": "siteOutputPlugin",
-      "options": { "root": ".", "target": "web", "prerenderTarget": "site-ssg" }
     }
   ],
   "dev": {
@@ -24,11 +19,6 @@
         "entry": "index.html",
         "outDir": "dist",
         "assets": ["public"]
-      },
-      "site-ssg": {
-        "entry": "ssg.js",
-        "out": ".ssg/ssg.js",
-        "then": "run"
       }
     }
   }

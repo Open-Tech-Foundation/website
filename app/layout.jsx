@@ -1,5 +1,6 @@
 import { Link } from "@opentf/afw";
 import { Navbar } from "@opentf/afw-docs";
+import { VisuallyHidden } from "@opentf/afw-ui";
 import Icon from "./components/Icon.jsx";
 import MobileNav from "./components/MobileNav.jsx";
 import config from "../afw.config.js";
@@ -121,7 +122,7 @@ export default function RootLayout(props) {
                       >
                         {l.label}
                         {l.icon ? <Icon name={l.icon} size={14} /> : null}
-                        <span class="sr-only">(opens in new tab)</span>
+                        <VisuallyHidden>(opens in new tab)</VisuallyHidden>
                       </a>
                     ) : (
                       <Link
@@ -150,7 +151,7 @@ export default function RootLayout(props) {
                 class="font-semibold text-[var(--footer-accent)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--footer-accent)] rounded"
               >
                 AFW
-                <span class="sr-only">(opens in new tab)</span>
+                <VisuallyHidden>(opens in new tab)</VisuallyHidden>
               </a>
               {" "}· No trackers, no analytics.
             </span>

@@ -1,4 +1,5 @@
 import { Link, router, RawHtml } from "@opentf/afw";
+import { Alert, Badge, Skeleton, VisuallyHidden } from "@opentf/afw-ui";
 import Icon from "./Icon.jsx";
 import {
   DOC_KINDS,
@@ -92,12 +93,12 @@ export default function DocPage() {
                   <h1 class="text-3xl md:text-4xl font-black tracking-tight text-[var(--afw-text)]">
                     {doc().title}
                   </h1>
-                  <span
+                  <Badge
                     class={`inline-flex items-center px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${DOC_STATUS[doc().status]?.cls || ""}`}
                     title={DOC_STATUS[doc().status]?.hint}
                   >
                     {doc().status}
-                  </span>
+                  </Badge>
                 </div>
 
                 <p class="text-lg text-[var(--afw-text-muted)] leading-relaxed">
@@ -113,7 +114,7 @@ export default function DocPage() {
                   >
                     <Icon name="github" size={15} />
                     Source on GitHub
-                    <span class="sr-only">(opens in new tab)</span>
+                    <VisuallyHidden>(opens in new tab)</VisuallyHidden>
                   </a>
 
                   {doc().site ? (
@@ -125,7 +126,7 @@ export default function DocPage() {
                     >
                       <Icon name="globe" size={15} />
                       Website
-                      <span class="sr-only">(opens in new tab)</span>
+                      <VisuallyHidden>(opens in new tab)</VisuallyHidden>
                     </a>
                   ) : null}
                 </div>
@@ -136,17 +137,12 @@ export default function DocPage() {
               <div class="max-w-3xl mx-auto">
                 {() =>
                   loading ? (
-                    <div class="animate-pulse space-y-4 py-10" role="status" aria-live="polite">
-                      <div class="h-4 rounded bg-[var(--afw-border)] w-3/4"></div>
-                      <div class="h-4 rounded bg-[var(--afw-border)] w-full"></div>
-                      <div class="h-4 rounded bg-[var(--afw-border)] w-5/6"></div>
-                      <div class="h-4 rounded bg-[var(--afw-border)] w-2/3"></div>
+                    <div class="py-10" role="status" aria-live="polite">
+                      <VisuallyHidden>Loading…</VisuallyHidden>
+                      <Skeleton lines={4} class="doc-skeleton" />
                     </div>
                   ) : error ? (
-                    <div role="alert" class="p-10 rounded-2xl border border-dashed border-red-300 dark:border-red-500/30 text-center space-y-3">
-                      <p class="font-bold text-red-600 dark:text-red-400">
-                        Failed to load content
-                      </p>
+                    <Alert tone="danger" title="Failed to load content" class="doc-error p-10 rounded-2xl border border-dashed border-red-300 dark:border-red-500/30 text-center">
                       <p class="text-sm text-[var(--afw-text-muted)]">{error}</p>
                       <p class="text-sm text-[var(--afw-text-muted)]">
                         You can{" "}
@@ -160,7 +156,7 @@ export default function DocPage() {
                         </a>{" "}
                         instead.
                       </p>
-                    </div>
+                    </Alert>
                   ) : (
                     <article class="afwd-prose">
                       <RawHtml html={bodyHtml} />

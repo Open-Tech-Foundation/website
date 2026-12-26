@@ -1,3 +1,4 @@
+import { VisuallyHidden } from "@opentf/afw-ui";
 import PolicyHero from "../../components/PolicyHero.jsx";
 import PolicySection from "../../components/PolicySection.jsx";
 
@@ -134,7 +135,7 @@ function Para({ p }) {
           class="font-semibold text-[var(--accent-text)] hover:underline break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--afw-accent)] rounded"
         >
           {p.link.label}
-          <span class="sr-only">(opens in new tab)</span>
+          <VisuallyHidden>(opens in new tab)</VisuallyHidden>
         </a>
       ) : null}
     </p>

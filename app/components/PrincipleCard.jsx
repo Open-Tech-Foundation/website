@@ -1,3 +1,4 @@
+import { Card } from "@opentf/afw-ui";
 import Icon from "./Icon.jsx";
 
 // One of the eight mission principles. The home page passes `expanded`, since the
@@ -7,7 +8,7 @@ export default function PrincipleCard(props) {
   const number = String((props.index || 0) + 1).padStart(2, "0");
 
   return (
-    <div
+    <Card
       id={props.expanded ? p.id : null}
       class="group relative h-full overflow-hidden rounded-2xl border border-[var(--afw-border)] bg-[var(--afw-bg-surface)] p-6 scroll-mt-24 transition-all hover:-translate-y-0.5 hover:border-[var(--afw-accent)]/50 hover:shadow-lg hover:shadow-black/5"
     >
@@ -36,6 +37,6 @@ export default function PrincipleCard(props) {
           {p.detail}
         </p>
       ) : null}
-    </div>
+    </Card>
   );
 }
