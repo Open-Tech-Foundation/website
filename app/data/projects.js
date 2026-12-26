@@ -245,6 +245,7 @@ export const projects = [
     detail:
       "One semantic tokenizer powers CSS Custom Highlights in the browser, escaped HTML for SSR, JSON token streams, and ANSI terminal output. It keeps rendering separate from tokenization, with extensible languages, shared themes, and precise UTF-16 ranges.",
     href: `${GH}/Syntax-Highlighter`,
+    site: "https://syntax-highlighter.opentechf.org",
     npm: "@opentf/syntax-highlighter",
     internalDependencies: ["js-std"],
   },
@@ -280,6 +281,7 @@ export const projects = [
     detail:
       "Versioning stays an explicit decision, not a side effect of commit-message parsing. Generates changelogs and coordinates releases across a workspace.",
     href: `${GH}/release`,
+    site: "https://release.opentechf.org",
   },
   {
     id: "win-runner",
