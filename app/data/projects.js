@@ -194,7 +194,7 @@ export const projects = [
       "You describe a page as a tree of elements with the Tailwind classes you would write for a browser — as JSON, or built in Rust — and Typeset lays it out the way the browser would, breaks it into pages, and draws it: a paginated PDF, or a single-page SVG or image. Block, inline, flex, grid and table layout with real pagination, no browser and no unsafe code; an unsupported class is an error that names the node, and input limits and fuzzing keep hostile input safe.",
     href: `${GH}/Typeset`,
     crates: "otf-typeset",
-    internalDependencies: ["fonts", "pdf", "pixels", "2d-engine"],
+    internalDependencies: ["treeframe", "fonts", "pdf", "pixels", "2d-engine"],
   },
   {
     id: "js-std",
@@ -316,6 +316,20 @@ export const projects = [
     href: `${GH}/edb`,
   },
   {
+    id: "sqldb",
+    name: "SQLDB",
+    division: "software",
+    category: "data",
+    status: "under-development",
+    lang: "Rust",
+    license: "Apache-2.0",
+    featured: false,
+    tagline: "Embedded SQL database for Rust, compatible with SQLite files: pure Rust, no unsafe, built for untrusted input.",
+    detail:
+      "Runs inside your Rust program and keeps everything in one ordinary SQLite file, so existing SQLite tools can open, inspect and back it up. The engine cannot open files or load libraries itself — the host program hands it only the files it may use — unsafe code is forbidden in every crate, and hostile SQL or a damaged file is an error, never a crash. Tables, queries, transactions, foreign keys, triggers and ALTER TABLE work today (window functions do not yet), checked against SQLite itself with random queries, damaged files and simulated power cuts; nothing is published yet.",
+    href: `${GH}/SQLDB`,
+  },
+  {
     id: "compress",
     name: "Compress",
     division: "software",
@@ -363,6 +377,21 @@ export const projects = [
     detail:
       "Scenes are immutable values that render to raster or vector targets — build once, draw many times, and never mutate a scene graph that is already on screen.",
     href: `${GH}/2D-Engine`,
+  },
+  {
+    id: "treeframe",
+    name: "TreeFrame",
+    division: "software",
+    category: "media",
+    status: "under-development",
+    lang: "Rust",
+    license: "Apache-2.0",
+    featured: false,
+    tagline: "Lay out a tree of elements with a CSS subset and optional Tailwind classes, and paint it into a 2D scene for screen, image, SVG or PDF.",
+    detail:
+      "You describe what to draw as a tree of HTML tags — built in Rust or arriving as JSON from a JSX runtime — styled with CSS properties or optional Tailwind classes. TreeFrame lays it out the way a browser would and paints it into a 2D-Engine scene for screen, image or SVG, with hit-testing and an accessibility tree from the same walk; Typeset turns the same tree into PDF pages. Pure Rust with no unsafe code, bounded and fuzzed inputs, and unsupported styling is an error that names the node. Being set up now: the code is moving here from Typeset, where it already runs, and the API can still change before 0.1.0.",
+    href: `${GH}/TreeFrame`,
+    internalDependencies: ["fonts", "2d-engine", "pixels"],
   },
 
   // ── Documents ───────────────────────────────────────────────────────────────
