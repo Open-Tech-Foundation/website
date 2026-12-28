@@ -585,6 +585,15 @@ export const specifications = [
     href: "https://github.com/Open-Tech-Foundation/STF",
     site: "https://stf.opentechf.org/",
   },
+  {
+    id: "uidf",
+    division: "software",
+    title: "UIDF — User Interface Description Format",
+    status: "Draft",
+    summary:
+      "An open format for describing user interfaces — structure, appearance, behavior, motion and accessibility — as plain data that different tools, people and AI agents can all write, read and pass on. A UIDF file records a design but never runs anything: how to draw, preview or turn it into code belongs to the tools that consume it.",
+    href: "https://github.com/Open-Tech-Foundation/UIDF/blob/main/docs/SPEC.md",
+  },
 ];
 
 export const specificationsIn = (division) =>
