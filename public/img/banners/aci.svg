@@ -1,53 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="ACI structured reasoning">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="ACI">
   <defs>
-    <linearGradient id="aci-bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#131c2f"/>
     </linearGradient>
-    <linearGradient id="aci-acc" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ff851b"/><stop offset="1" stop-color="#ffb26b"/>
     </linearGradient>
-    <pattern id="aci-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#7c8db0" stroke-opacity=".13" stroke-width="1"/>
     </pattern>
-    <radialGradient id="aci-glow" cx=".5" cy=".15" r=".8">
+    <radialGradient id="glow" cx=".5" cy=".1" r=".8">
       <stop offset="0" stop-color="#ff851b" stop-opacity=".22"/><stop offset="1" stop-color="#ff851b" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="800" height="300" fill="url(#aci-bg)"/>
-  <rect width="800" height="300" fill="url(#aci-grid)"/>
-  <rect width="800" height="300" fill="url(#aci-glow)"/>
+  <rect width="800" height="300" fill="url(#bg)"/>
+  <rect width="800" height="300" fill="url(#grid)"/>
+  <rect width="800" height="300" fill="url(#glow)"/>
 
-  <!-- Explicit signals enter a small knowledge model. -->
-  <g fill="#131c2f" stroke="#7c8db0" stroke-opacity=".55" stroke-width="2">
-    <rect x="82" y="62" width="150" height="46" rx="10"/>
-    <rect x="82" y="127" width="150" height="46" rx="10"/>
-    <rect x="82" y="192" width="150" height="46" rx="10"/>
+  <!-- Input: the signals, context and facts ACI perceives -->
+  <rect x="48" y="92" width="204" height="118" rx="12" fill="#131c2f" stroke="#7c8db0" stroke-opacity=".5" stroke-width="2"/>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="13">
+    <circle cx="78" cy="120" r="4" fill="#ff851b"/>
+    <text x="92" y="125" fill="#7c8db0" fill-opacity=".9">signal</text>
+    <circle cx="78" cy="146" r="4" fill="#ff851b"/>
+    <text x="92" y="151" fill="#7c8db0" fill-opacity=".9">context</text>
+    <circle cx="78" cy="172" r="4" fill="#ff851b"/>
+    <text x="92" y="177" fill="#7c8db0" fill-opacity=".9">facts</text>
   </g>
-  <g fill="#7c8db0" fill-opacity=".85" font-family="ui-monospace,Menlo,monospace" font-size="14">
-    <text x="104" y="91">signal</text>
-    <text x="104" y="156">context</text>
-    <text x="104" y="221">facts</text>
-  </g>
+  <text x="150" y="234" text-anchor="middle" fill="#7c8db0" fill-opacity=".8" font-family="ui-monospace,Menlo,monospace" font-size="13">signals in</text>
 
-  <g fill="none" stroke="#7c8db0" stroke-opacity=".45" stroke-width="2" stroke-linecap="round">
-    <path d="M232 85 H298 M232 150 H298 M232 215 H298"/>
-  </g>
-  <g fill="#7c8db0" fill-opacity=".6">
-    <circle cx="276" cy="85" r="4"/><circle cx="276" cy="150" r="4"/><circle cx="276" cy="215" r="4"/>
+  <g stroke="url(#acc)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 151 H294 M284 140 l12 11 -12 11"/>
   </g>
 
-  <!-- Deterministic rules turn knowledge into a traceable result. -->
-  <rect x="298" y="72" width="210" height="156" rx="16" fill="#0f1729" stroke="#ff851b" stroke-width="2"/>
-  <rect x="318" y="94" width="82" height="24" rx="7" fill="#2a1a0c" stroke="#ff851b" stroke-opacity=".7"/>
-  <text x="359" y="111" text-anchor="middle" fill="#ffb26b" font-family="ui-monospace,Menlo,monospace" font-size="11">RULES</text>
-  <g stroke="#7c8db0" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round">
-    <path d="M330 142 H470"/><path d="M330 166 H444"/><path d="M330 190 H458"/>
+  <!-- The engine: reasoning over explicit knowledge, drawn as a node graph -->
+  <rect x="304" y="82" width="204" height="138" rx="12" fill="#1a1206" stroke="#ff851b" stroke-width="2"/>
+  <text x="326" y="112" fill="#ffb26b" font-family="ui-monospace,Menlo,monospace" font-size="18">aci</text>
+  <g stroke="#7c8db0" stroke-opacity=".45" stroke-width="1.5">
+    <path d="M357 140 L399 131 M357 140 L399 158 M357 140 L399 185 M357 174 L399 131 M357 174 L399 158 M357 174 L399 185"/>
+    <path d="M413 131 L455 144 M413 158 L455 144 M413 158 L455 172 M413 185 L455 172"/>
   </g>
-  <g fill="#ff851b"><circle cx="330" cy="142" r="4"/><circle cx="330" cy="166" r="4"/><circle cx="330" cy="190" r="4"/></g>
+  <g fill="#131c2f" stroke="#7c8db0" stroke-opacity=".8" stroke-width="1.5">
+    <circle cx="350" cy="140" r="7"/><circle cx="350" cy="174" r="7"/>
+    <circle cx="406" cy="131" r="7"/><circle cx="406" cy="185" r="7"/>
+    <circle cx="462" cy="144" r="7"/><circle cx="462" cy="172" r="7"/>
+  </g>
+  <circle cx="406" cy="158" r="8" fill="#ff851b" fill-opacity=".85"/>
+  <text x="326" y="208" fill="#7c8db0" fill-opacity=".8" font-family="ui-monospace,Menlo,monospace" font-size="11">reasoning · knowledge</text>
 
-  <path d="M508 150 H588 M574 136 l14 14 -14 14" fill="none" stroke="url(#aci-acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="588" y="104" width="138" height="92" rx="14" fill="#2a1a0c" stroke="#ff851b" stroke-width="2"/>
-  <text x="657" y="139" text-anchor="middle" fill="#ffb26b" font-family="ui-monospace,Menlo,monospace" font-size="12">result</text>
-  <path d="M620 159 H694" stroke="#ffb26b" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="620" cy="174" r="4" fill="#ff851b"/><path d="M632 174 H682" stroke="#7c8db0" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="url(#acc)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M518 151 H560 M550 140 l12 11 -12 11"/>
+  </g>
+
+  <!-- Output: the deterministic reply -->
+  <rect x="612" y="56" width="136" height="168" rx="8" opacity=".45" fill="#131c2f" stroke="#7c8db0" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="580" y="76" width="136" height="168" rx="8" fill="#0f1729" stroke="#ff851b" stroke-width="2"/>
+  <path d="M684 76 H716 V108 Z" fill="#7c8db0" fill-opacity=".3"/>
+  <rect x="616" y="96" width="64" height="20" rx="10" fill="#2a1a0c" stroke="#ff851b" stroke-width="1.5"/>
+  <text x="648" y="110" text-anchor="middle" fill="#ffb26b" font-family="ui-monospace,Menlo,monospace" font-size="11">result</text>
+  <g fill="#7c8db0" fill-opacity=".35">
+    <rect x="596" y="134" width="104" height="9" rx="4"/>
+    <rect x="596" y="152" width="84" height="9" rx="4"/>
+    <rect x="596" y="170" width="96" height="9" rx="4"/>
+  </g>
+  <circle cx="600" cy="196" r="4" fill="#ff851b"/>
+  <rect x="610" y="192" width="56" height="8" rx="4" fill="#ff851b" fill-opacity=".6"/>
+  <text x="648" y="266" text-anchor="middle" fill="#7c8db0" fill-opacity=".8" font-family="ui-monospace,Menlo,monospace" font-size="13">deterministic reply</text>
 </svg>
