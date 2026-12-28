@@ -23,7 +23,7 @@
     "@opentf/afw": "^0.45.0",
     "@opentf/afw-docs": "^0.44.0",
     "@opentf/afw-ui": "^0.4.0",
-    "marked": "^18.4.4",
+    "@opentf/syntax-highlighter": "^0.5.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-import { marked, Renderer } from "marked";
+import { markdownToHtml } from "./markdown.js";
 
 // Derive raw.githubusercontent.com URL(s) from a GitHub href.
 // Blob URLs (with /blob/BRANCH/PATH) resolve to exactly one URL.
@@ -82,12 +82,16 @@ export function stripReadmeHeader(md) {
   return s.replace(/^\s+/, "");
 }
 
-// Strip dangerous markup from rendered HTML.
-const DISALLOWED =
-  /<script[\s>][\s\S]*?<\/script>|on[a-z]+=("[^"]*"|'[^']*')/gi;
-
+// Strip dangerous markup from rendered HTML: script elements (with their
+// content), then event-handler attributes — but only inside real tags, so
+// code samples showing `onclick="…"` survive as text.
 function sanitize(html) {
-  return html.replace(DISALLOWED, "");
+  return html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, "")
+    .replace(/<\/?script\b[^>]*>/gi, "")
+    .replace(/<[^>]+>/g, (tag) =>
+      tag.replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s"'`=<>]+)/gi, ""),
+    );
 }
 
 const EXTERNAL_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
@@ -127,65 +131,9 @@ function toGithubBlob(url) {
     : url;
 }
 
-function isHttpUrl(url) {
-  return typeof url === "string" && /^https?:\/\//i.test(url);
-}
-
-// GitHub-style heading slug: lowercased, non-letter / non-digit runs collapse
-// into hyphens, trimmed. (The source repos use exactly these anchors.)
-function slugify(text) {
-  return text
-    .replace(/<[^>]+?>/g, "")
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\p{M}]+/gu, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-// A marked renderer that rebases relative links/images against the document's
-// raw source URL so they point back at GitHub instead of the local route. It
-// also stamps GitHub-style ids on headings so in-page anchors (and `#...`
-// URLs) resolve.
-function markdownRenderer(baseUrl) {
-  const renderer = new Renderer();
-  const headingCounts = {};
-  renderer.heading = function ({ tokens, depth }) {
-    const text = this.parser.parseInline(tokens, this.parser.textRenderer) || "";
-    const slug = slugify(text);
-    // Downgrade h1 → h2: the page already provides its own <h1>, so markdown body
-    // headings must not produce a second one.
-    const effectiveDepth = depth === 1 ? 2 : depth;
-    if (!slug) return `<h${effectiveDepth}>${this.parser.parseInline(tokens)}</h${effectiveDepth}>`;
-    const n = (headingCounts[slug] = (headingCounts[slug] || 0) + 1);
-    const id = n > 1 ? `${slug}-${n - 1}` : slug;
-    return `<h${effectiveDepth} id="${id}">${this.parser.parseInline(tokens)}</h${effectiveDepth}>`;
-  };
-  renderer.link = function ({ href, title, tokens }) {
-    const text = this.parser.parseInline(tokens);
-    const url =
-      href && !href.startsWith("//") && !EXTERNAL_SCHEME.test(href)
-        ? toGithubBlob(resolveRelative(href, baseUrl))
-        : href;
-    let attrs = url != null ? `href="${escapeAttr(url)}"` : "";
-    if (title) attrs += ` title="${escapeAttr(title)}"`;
-    if (isHttpUrl(url)) attrs += ` target="_blank" rel="noreferrer noopener"`;
-    return `<a ${attrs}>${text}</a>`;
-  };
-  renderer.image = function ({ href, title, text }) {
-    const url =
-      href && !href.startsWith("#") && !EXTERNAL_SCHEME.test(href)
-        ? resolveRelative(href, baseUrl)
-        : href;
-    let attrs = url != null ? `src="${escapeAttr(url)}"` : "";
-    if (title) attrs += ` title="${escapeAttr(title)}"`;
-    return `<img alt="${escapeAttr(text || "")}"${attrs ? ` ${attrs}` : ""}>`;
-  };
-  return renderer;
-}
-
-// Raw HTML `<img src="...">` tags bypass marked's image renderer, so their
-// relative paths never get rebased. Rebase them here — only relative paths,
-// and only when the source URL is known.
+// Raw HTML `<img src="...">` tags bypass the markdown image renderer, so
+// their relative paths never get rebased. Rebase them here — only relative
+// paths, and only when the source URL is known.
 function rebaseRawImgSrcs(html, baseUrl) {
   return html.replace(
     /(<img\b[^>]*?\ssrc=")([^"]+)(")/gi,
@@ -196,16 +144,26 @@ function rebaseRawImgSrcs(html, baseUrl) {
   );
 }
 
-// Render markdown → sanitized HTML. Relative links are rebased to absolute
-// GitHub URLs when `baseUrl` (the raw source URL) is provided.
-export function renderMarkdown(src, { baseUrl } = {}) {
-  let html = marked.parse(src, {
-    gfm: true,
-    renderer: baseUrl ? markdownRenderer(baseUrl) : undefined,
+// Render markdown → sanitized HTML (async: fence highlighting loads
+// languages on demand). Relative links are rebased to absolute GitHub URLs
+// when `baseUrl` (the raw source URL) is provided, and h1s are downgraded
+// to h2 because the page already provides its own <h1>.
+export async function renderMarkdown(src, { baseUrl } = {}) {
+  let html = await markdownToHtml(src, {
+    headingLevel: (level) => (level === 1 ? 2 : level),
+    resolveLink: baseUrl
+      ? (href) =>
+          href && !href.startsWith("//") && !EXTERNAL_SCHEME.test(href)
+            ? toGithubBlob(resolveRelative(href, baseUrl))
+            : href
+      : undefined,
+    resolveImage: baseUrl
+      ? (href) => (href && !href.startsWith("#") && !EXTERNAL_SCHEME.test(href) ? resolveRelative(href, baseUrl) : href)
+      : undefined,
   });
   // Wrap tables so a wide one scrolls inside its own box (see .table-scroll
   // in global.css) instead of forcing the whole page sideways on a phone.
-  // Tables from marked never nest, so a flat open/close wrap is exact.
+  // Our tables never nest, so a flat open/close wrap is exact.
   html = html
     .replace(/<table(\s[^>]*)?>/gi, '<div class="table-scroll"><table$1>')
     .replace(/<\/table>/gi, "</table></div>");

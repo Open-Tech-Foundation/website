@@ -149,7 +149,7 @@ export default function ProjectPage() {
         const { text, url } = await fetchDocSource(p.href, {
           signal: controller.signal,
         });
-        const html = renderMarkdown(stripReadmeHeader(text), { baseUrl: url });
+        const html = await renderMarkdown(stripReadmeHeader(text), { baseUrl: url });
         README_CACHE.set(p.href, html);
         readmeHtml = html;
       } catch (e) {

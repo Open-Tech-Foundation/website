@@ -175,9 +175,9 @@ importers:
       '@opentf/afw-ui':
         specifier: ^0.4.0
         version: 0.4.0(@opentf/afw@0.45.0)
-      marked:
-        specifier: ^18.4.4
-        version: 18.4.4
+      '@opentf/syntax-highlighter':
+        specifier: ^0.5.0
+        version: 0.5.0
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -681,11 +681,6 @@ packages:
     resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
     engines: {node: '>=6'}
 
-  marked@18.4.4:
-    resolution: {integrity: sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==}
-    engines: {node: '>= 20'}
-    hasBin: true
-
   miniflare@5.20261217.1:
     resolution: {integrity: sha512-xNIKST4w1j9IE/NVn+WCTErvaoPL7MhU+SWT/yEg04roRe7DhbwrS7dktBoX7RAMH5Sl4kdO/uX1edZnnQNAQQ==}
     engines: {node: '>=22.19.0'}
@@ -1109,8 +1104,6 @@ snapshots:
     optional: true
 
   kleur@4.1.5: {}
-
-  marked@18.4.4: {}
 
   miniflare@5.20261217.1(@types/node@18.19.130):
     dependencies:

@@ -46,7 +46,7 @@ export default function DocPage() {
       try {
         const { text, url } = await fetchDocSource(d.href, { signal: controller.signal });
         const { body } = parseDoc(text);
-        bodyHtml = renderMarkdown(body, { baseUrl: url });
+        bodyHtml = await renderMarkdown(body, { baseUrl: url });
         const key = location.pathname + location.hash;
         if (location.hash && hashScrolled !== key) {
           requestAnimationFrame(() => {
