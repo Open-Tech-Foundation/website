@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" aria-label="SQLDB">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#131c2f"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff851b"/><stop offset="1" stop-color="#ffb26b"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7c8db0" stroke-opacity=".13" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx=".5" cy=".1" r=".8">
+      <stop offset="0" stop-color="#ff851b" stop-opacity=".22"/><stop offset="1" stop-color="#ff851b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="300" fill="url(#bg)"/>
+  <rect width="800" height="300" fill="url(#grid)"/>
+  <rect width="800" height="300" fill="url(#glow)"/>
+
+  <!-- Input: the SQL your program hands the engine -->
+  <rect x="48" y="92" width="204" height="118" rx="12" fill="#131c2f" stroke="#7c8db0" stroke-opacity=".5" stroke-width="2"/>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="13">
+    <text x="66" y="124" fill="#ffb26b">SELECT <tspan fill="#7c8db0" fill-opacity=".9">name</tspan></text>
+    <text x="66" y="150" fill="#ffb26b">FROM <tspan fill="#7c8db0" fill-opacity=".9">users</tspan></text>
+    <text x="66" y="176" fill="#ffb26b">WHERE <tspan fill="#7c8db0" fill-opacity=".9">active</tspan><tspan fill="#ffb26b">;</tspan></text>
+  </g>
+  <text x="150" y="234" text-anchor="middle" fill="#7c8db0" fill-opacity=".8" font-family="ui-monospace,Menlo,monospace" font-size="13">SQL in</text>
+
+  <g stroke="url(#acc)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 151 H294 M284 140 l12 11 -12 11"/>
+  </g>
+
+  <!-- The engine: each query becomes a small verified program -->
+  <rect x="304" y="82" width="204" height="138" rx="12" fill="#1a1206" stroke="#ff851b" stroke-width="2"/>
+  <text x="326" y="112" fill="#ffb26b" font-family="ui-monospace,Menlo,monospace" font-size="18">sqldb</text>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="12">
+    <path d="M332 132 V176" stroke="#7c8db0" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="332" cy="132" r="8" fill="#131c2f" stroke="#ffb26b" stroke-width="1.5"/>
+    <path d="M328.5 132 l2.5 2.5 l4.5 -5" fill="none" stroke="#ffb26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="348" y="136" fill="#7c8db0" fill-opacity=".9">parse</text>
+    <circle cx="332" cy="154" r="8" fill="#131c2f" stroke="#ffb26b" stroke-width="1.5"/>
+    <path d="M328.5 154 l2.5 2.5 l4.5 -5" fill="none" stroke="#ffb26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="348" y="158" fill="#7c8db0" fill-opacity=".9">check</text>
+    <circle cx="332" cy="176" r="8" fill="#131c2f" stroke="#ffb26b" stroke-width="1.5"/>
+    <path d="M328.5 176 l2.5 2.5 l4.5 -5" fill="none" stroke="#ffb26b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="348" y="180" fill="#7c8db0" fill-opacity=".9">run</text>
+  </g>
+  <text x="326" y="208" fill="#7c8db0" fill-opacity=".8" font-family="ui-monospace,Menlo,monospace" font-size="11">a verified program</text>
+
+  <g stroke="url(#acc)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M518 151 H560 M550 140 l12 11 -12 11"/>
+  </g>
+
+  <!-- Output: everything stays in one ordinary SQLite file -->
+  <rect x="612" y="56" width="136" height="168" rx="8" opacity=".45" fill="#131c2f" stroke="#7c8db0" stroke-opacity=".5" stroke-width="2"/>
+  <rect x="580" y="76" width="136" height="168" rx="8" fill="#0f1729" stroke="#ff851b" stroke-width="2"/>
+  <path d="M684 76 H716 V108 Z" fill="#7c8db0" fill-opacity=".3"/>
+  <g fill="#131c2f" stroke="#7c8db0" stroke-width="2">
+    <ellipse cx="648" cy="126" rx="40" ry="13"/>
+    <path d="M608 126 V182 C608 189 626 195 648 195 C670 195 688 189 688 182 V126"/>
+    <path d="M608 154 C608 161 626 167 648 167 C670 167 688 161 688 154" fill="none"/>
+  </g>
+  <ellipse cx="648" cy="126" rx="40" ry="13" fill="#2a1a0c" stroke="#ff851b" stroke-width="2"/>
+  <text x="648" y="131" text-anchor="middle" fill="#ffb26b" font-family="ui-monospace,Menlo,monospace" font-size="11">SQLite</text>
+  <text x="648" y="266" text-anchor="middle" fill="#7c8db0" fill-opacity=".8" font-family="ui-monospace,Menlo,monospace" font-size="13">one SQLite file</text>
+</svg>

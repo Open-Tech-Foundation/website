@@ -309,7 +309,7 @@ export const projects = [
     lang: "Rust",
     license: "Apache-2.0",
     featured: false,
-    banner: "/img/banners/edb-v2.svg",
+    banner: "/img/banners/edb.svg",
     tagline: "An embedded, single-file relational database written in Rust, with a structured (non-SQL) binary query interface.",
     detail:
       "Relational storage in one file, queried through a structured (non-SQL) interface rather than string parsing — removing a whole class of injection and parsing overhead.",
@@ -324,6 +324,7 @@ export const projects = [
     lang: "Rust",
     license: "Apache-2.0",
     featured: false,
+    banner: "/img/banners/sqldb.svg",
     tagline: "Embedded SQL database for Rust, compatible with SQLite files: pure Rust, no unsafe, built for untrusted input.",
     detail:
       "Runs inside your Rust program and keeps everything in one ordinary SQLite file, so existing SQLite tools can open, inspect and back it up. The engine cannot open files or load libraries itself — the host program hands it only the files it may use — unsafe code is forbidden in every crate, and hostile SQL or a damaged file is an error, never a crash. Tables, queries, transactions, foreign keys, triggers and ALTER TABLE work today (window functions do not yet), checked against SQLite itself with random queries, damaged files and simulated power cuts; nothing is published yet.",
@@ -387,6 +388,7 @@ export const projects = [
     lang: "Rust",
     license: "Apache-2.0",
     featured: false,
+    banner: "/img/banners/treeframe.svg",
     tagline: "Lay out a tree of elements with a CSS subset and optional Tailwind classes, and paint it into a 2D scene for screen, image, SVG or PDF.",
     detail:
       "You describe what to draw as a tree of HTML tags — built in Rust or arriving as JSON from a JSX runtime — styled with CSS properties or optional Tailwind classes. TreeFrame lays it out the way a browser would and paints it into a 2D-Engine scene for screen, image or SVG, with hit-testing and an accessibility tree from the same walk; Typeset turns the same tree into PDF pages. Pure Rust with no unsafe code, bounded and fuzzed inputs, and unsupported styling is an error that names the node. Being set up now: the code is moving here from Typeset, where it already runs, and the API can still change before 0.1.0.",
