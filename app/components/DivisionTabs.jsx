@@ -359,7 +359,10 @@ export default function DivisionTabs(props) {
         const did = g.division.id;
 
         return (
-          <TabPanel key={g.division.id} value={did} class="space-y-8">
+          <TabPanel key={g.division.id} value={did} class="flex flex-col gap-8">
+            {/* Flex column + gap, not space-y-8: the toggle/content hosts collapse
+                to display:contents (see global.css), so space-y margins on them
+                vanish and the cards sat flush under the toggle. */}
             {/* Content switch — the project index only; the home page lists featured projects flat */}
             {props.grouped ? (
               <ToggleGroup
@@ -384,7 +387,7 @@ export default function DivisionTabs(props) {
               <div class="contents">
                 {props.grouped
                   ? categorySectionsFor(did).map((c) => (
-                      <section key={c.id} id={c.id} class="my-8 space-y-6 scroll-mt-24" aria-labelledby={`${c.id}-heading`}>
+                      <section key={c.id} id={c.id} class="space-y-6 scroll-mt-24" aria-labelledby={`${c.id}-heading`}>
                         <div class="space-y-1.5">
                           <h2 id={`${c.id}-heading`} class="text-2xl font-bold tracking-tight text-[var(--afw-text)]">
                             {c.name}
@@ -424,15 +427,19 @@ export default function DivisionTabs(props) {
             {/* Proposals / Specifications content */}
             {contentTab !== "projects" && (
               <div class="contents">
-                <div class="grid gap-x-5 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
-                  {docItemsFor(did).map((p) => (
-                    <DocCard
-                      key={p.id}
-                      item={p}
-                      kind={DOC_KIND_LIST.find((k) => k.id === contentTab)}
-                    />
-                  ))}
-                </div>
+                {/* No empty grid: as a flex item it would add a second gap above
+                    the empty/filtered states below. */}
+                {docItemsFor(did).length > 0 ? (
+                  <div class="grid gap-x-5 gap-y-5 md:grid-cols-2 lg:grid-cols-3">
+                    {docItemsFor(did).map((p) => (
+                      <DocCard
+                        key={p.id}
+                        item={p}
+                        kind={DOC_KIND_LIST.find((k) => k.id === contentTab)}
+                      />
+                    ))}
+                  </div>
+                ) : null}
 
                 {docItemsFor(did).length === 0 && hasActiveFilters() ? (
                   <p class="text-center text-sm text-[var(--afw-text-muted)] py-4">
