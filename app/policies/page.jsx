@@ -16,6 +16,12 @@ const POLICIES = [
     updated: "2026-10-31",
   },
   {
+    title: "Code Policy",
+    body: "Technical requirements for code in OTF projects — supported processors, no processor checks at run time, and no unsafe code for SIMD.",
+    href: "/policies/code-policy",
+    updated: "2026-12-30",
+  },
+  {
     title: "Open Source Policy",
     body: "Requirements for software projects developed, maintained, or officially published by OTF — licensing, dependencies, security and privacy, releases, and project independence.",
     href: "/policies/open-source",
